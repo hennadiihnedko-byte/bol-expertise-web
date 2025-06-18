@@ -89,20 +89,22 @@ const Profile = () => {
           </div>
         </div>
         <div className="flex flex-row items-center justify-end pr-4 sm:pr-8 gap-3 w-[87px] h-10">
-          <Button 
-            variant="ghost"
-            className="flex flex-row items-center gap-2 w-10 h-10 bg-[#F8FAFC] rounded-full"
-            onClick={() => navigate('/faq')}
-          >
-            <div className="flex flex-row items-center gap-2 w-10 h-10 bg-[#F8FAFC] rounded-full">
-              <img 
-                src="/question.svg" 
-                alt="Question" 
-                className="w-[90px] h-[90px]"
-              />
-              <span className="hidden sm:block w-[35px] h-5 font-medium font-medium text-sm leading-5 text-[#09090B]">FAQs</span>
-            </div>
-          </Button>
+            <Button 
+              variant="ghost"
+              className="flex flex-row items-center gap-2 w-0 h-0 hover:bg-transparent"
+              onClick={() => navigate('/faq')}
+            >
+              <div className="flex flex-row items-center p-0 gap-3 w-auto sm:w-[150px] h-10 cursor-pointer">
+                <div className="flex flex-row items-center justify-center w-10 h-10 bg-[#F8FAFC] rounded-full flex-shrink-0">
+                  <img 
+                    src="/question.svg" 
+                    alt="Question" 
+                    className="w-10 h-10"
+                  />
+                </div>
+                <span className="hidden sm:block w-[35px] h-5 font-medium text-sm leading-5 text-[#09090B]">FAQs</span>
+              </div>
+            </Button>
         </div>
       </div>
 

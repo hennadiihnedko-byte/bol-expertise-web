@@ -15,9 +15,9 @@ const TermsAndConditions = () => {
           </div>
         </div>
         <div className="flex flex-row items-center justify-end pr-4 sm:pr-8 gap-3 w-auto sm:w-[87px] h-10">
-          <Button 
+            <Button 
               variant="ghost"
-              className="flex flex-row items-center gap-2 w-0 h-0 hover:bg-transparent pr-8"
+              className="flex flex-row items-center gap-2 w-0 h-0 hover:bg-transparent"
               onClick={() => navigate('/faq')}
             >
               <div className="flex flex-row items-center p-0 gap-3 w-auto sm:w-[150px] h-10 cursor-pointer">
