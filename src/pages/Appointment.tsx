@@ -1,0 +1,254 @@
+import { Header } from "@/components/Header";
+import { Button } from "@/components/ui/button";
+import { useNavigate, useLocation } from "react-router-dom";
+import { Calendar } from "@/components/ui/calendar";
+import { useState, useEffect } from "react";
+import { format, addDays, isBefore, startOfDay } from "date-fns";
+import { nl } from "date-fns/locale";
+import { Logo } from "@/components/Logo";
+import { auth, db } from "@/lib/firebase";
+import { doc, getDoc, collection, addDoc } from "firebase/firestore";
+import { useToast } from "@/components/ui/use-toast";
+import { X } from "lucide-react";
+
+const timeSlots = [
+  "Hele dag (9:00 - 17:00)",
+  "9:00 - 12:00",
+  "12:00 - 15:00",
+  "15:00 - 17:00"
+];
+
+const Appointment = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { toast } = useToast();
+  const [date, setDate] = useState<Date | undefined>(addDays(new Date(), 2));
+  const [selectedTime, setSelectedTime] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [showConfirmDialog, setShowConfirmDialog] = useState(false);
+  const [serviceData, setServiceData] = useState<{ quantity: number; service: string } | null>(null);
+
+  useEffect(() => {
+    // Get service data from navigation state
+    if (location.state) {
+      setServiceData(location.state as { quantity: number; service: string });
+    } else {
+      // If no service data, redirect back to service selection
+      navigate('/service-select');
+    }
+  }, [location.state, navigate]);
+
+  const checkUserProfile = async () => {
+    const user = auth.currentUser;
+    if (!user) {
+      navigate('/login');
+      return;
+    }
+
+    try {
+      const userDoc = await getDoc(doc(db, 'users', user.uid));
+      if (!userDoc.exists()) {
+        navigate('/verify');
+        return;
+      }
+      navigate('/dashboard');
+    } catch (error) {
+      console.error('Error checking user profile:', error);
+      navigate('/verify');
+    }
+  };
+
+  const handleSubmit = async () => {
+    if (!date || !selectedTime || !serviceData) {
+      toast({
+        variant: "destructive",
+        title: "Fout",
+        description: "Selecteer een datum en tijd voor je afspraak.",
+      });
+      return;
+    }
+
+    const user = auth.currentUser;
+    if (!user) {
+      navigate('/login');
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const appointmentData = {
+        userId: user.uid,
+        date: format(date, 'yyyy-MM-dd'),
+        time: selectedTime,
+        service: serviceData.service,
+        quantity: serviceData.quantity,
+        status: 'upcoming',
+        day: format(date, 'EEEE', { locale: nl }).slice(0, 2).toUpperCase(),
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+
+      await addDoc(collection(db, 'appointments'), appointmentData);
+
+      toast({
+        title: "Afspraak gemaakt",
+        description: "Je afspraak is succesvol ingepland.",
+      });
+
+      navigate('/dashboard');
+    } catch (error) {
+      console.error('Error creating appointment:', error);
+      toast({
+        variant: "destructive",
+        title: "Fout bij maken afspraak",
+        description: "Er is een fout opgetreden bij het maken van je afspraak.",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const isDateDisabled = (date: Date) => {
+    const day = date.getDay();
+    return day === 0 || day === 6; // Only disable weekends
+  };
+
+  const isDateInPastOrNearFuture = (date: Date) => {
+    const today = startOfDay(new Date());
+    const tomorrow = addDays(today, 1);
+    return isBefore(date, today) || // Past dates
+           date.getTime() === today.getTime() || // Today
+           date.getTime() === tomorrow.getTime(); // Tomorrow
+  };
+
+  const isDateValidForBooking = (date: Date | undefined) => {
+    if (!date) return false;
+    return !isDateDisabled(date) && !isDateInPastOrNearFuture(date);
+  };
+
+  return (
+    <div className="relative min-h-screen w-screen bg-[#F9FAFB]">
+      <div className="flex flex-col items-center justify-center min-h-screen py-8">
+        <div className="w-[180px] h-[70px] mb-8">
+          <Logo />
+        </div>
+        
+        <div className="flex flex-col items-start px-16 py-10 gap-8 w-[768px] bg-white shadow-sm rounded-[24px]">
+          <div className="flex flex-col justify-center items-start p-0 gap-8 w-[640px]">
+            <Button 
+              variant="ghost"
+              className="flex flex-row justify-center items-center p-2 gap-2 w-10 h-10 bg-[#F4F4F5] rounded-[6px]"
+              onClick={() => navigate(-1)}
+            >
+              <img 
+                src="/arrow_left.svg" 
+                alt="arrow_left" 
+                className="w-90 h-90"
+              />
+            </Button>
+
+            <div className="flex flex-col items-start p-0 gap-8 w-[640px]">
+              <div className="flex flex-col items-start p-0 gap-6 w-[640px]">
+                <div className="flex flex-col items-start p-0 gap-2 w-[640px]">
+                  <h1 className="w-[640px] font-medium font-bold text-2xl leading-8 text-[#09090B]">Afspraak plannen</h1>
+                  <p className="w-[640px] font-medium text-sm leading-5 text-[#71717A]">Ga akkoord met de door AI voorgestelde datum waarop een beschikbare expert in jouw buurt is, of kies zelf een ander moment.</p>
+                </div>
+
+                <div className="flex flex-col justify-center items-center p-4 gap-2 w-[640px] bg-[#F9FAFB] rounded-[16px]">
+                  <div className="flex flex-col items-start p-6 gap-4 w-[350px] bg-white border border-[#E4E4E7] rounded-[6px]">
+                    <Calendar
+                      mode="single"
+                      selected={date}
+                      onSelect={setDate}
+                      locale={nl}
+                      className="w-full"
+                      disabled={isDateDisabled}
+                      modifiers={{ past: (date) => isDateInPastOrNearFuture(date) }}
+                      modifiersStyles={{ past: { color: '#71717A' } }}
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-col items-start p-0 gap-4 w-[640px]">
+                  <h3 className="w-[640px] font-medium font-semibold text-base leading-6 text-[#09090B]">
+                    Beschikbare tijdvakken
+                  </h3>
+                  <div className="flex flex-row flex-wrap gap-2">
+                    {timeSlots.map((time) => (
+                      <Button
+                        key={time}
+                        variant={selectedTime === time ? "default" : "outline"}
+                        className={`font-medium font-medium text-sm leading-5 ${
+                          selectedTime === time 
+                            ? "bg-[#09090B] text-white" 
+                            : "bg-white text-[#09090B] border-[#E4E4E7]"
+                        } ${!isDateValidForBooking(date) ? "opacity-50 cursor-not-allowed" : ""}`}
+                        onClick={() => setSelectedTime(time)}
+                        disabled={!isDateValidForBooking(date)}
+                      >
+                        {time}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <Button 
+                className="flex flex-row justify-center items-center px-8 py-2 gap-2 w-[640px] h-11 bg-[#3730A3] rounded-[6px] text-white font-medium font-medium text-sm leading-5"
+                onClick={() => setShowConfirmDialog(true)}
+                disabled={!date || !selectedTime || isLoading || !isDateValidForBooking(date)}
+              >
+                {isLoading ? "Bezig met verwerken..." : "Doorgaan"}
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Confirmation Dialog */}
+      {showConfirmDialog && (
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+          <div className="bg-white p-6 rounded-lg shadow-lg w-[425px] h-[148px] flex flex-col items-end gap-4">
+            <div className="flex flex-col items-start gap-1.5 w-full">
+              <h2 className="text-lg font-semibold text-[#18181B]">Afspraak bevestigen</h2>
+              <p className="text-sm text-[#71717A]">Weet je zeker dat je deze afspraak wilt maken?</p>
+            </div>
+            <div className="flex flex-row gap-4">
+              <Button 
+                variant="outline" 
+                onClick={() => setShowConfirmDialog(false)}
+                className="bg-[#F4F4F5] text-[#18181B]"
+              >
+                Annuleren
+              </Button>
+              <Button 
+                variant="default" 
+                onClick={() => {
+                  setShowConfirmDialog(false);
+                  handleSubmit();
+                }}
+                className="bg-[#3730A3] text-white"
+              >
+                Bevestigen
+              </Button>
+            </div>
+            <button 
+              className="absolute top-4 right-4"
+              onClick={() => setShowConfirmDialog(false)}
+            >
+              <X className="w-4 h-4 text-[#18181B]" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      <div className="w-full flex justify-center items-center">
+        <p className="font-medium text-sm leading-5 text-center text-[#71717A]">
+          © 2025 Bol Expertise. Alle rechten voorbehouden.
+        </p>
+      </div>
+    </div>
+  );
+};
+
+export default Appointment; 
