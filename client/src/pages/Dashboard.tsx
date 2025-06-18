@@ -1,5 +1,3 @@
-import { Header } from "@/components/Header";
-import { AppointmentCard } from "@/components/AppointmentCard";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { auth, db } from "@/lib/firebase";
@@ -11,9 +9,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useToast } from "@/components/ui/use-toast";
-import { Calendar, FileText, MapPin, X } from "lucide-react";
+import { Calendar, FileText, Icon, MapPin, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { collection, query, where, orderBy, getDocs, doc, getDoc, onSnapshot } from "firebase/firestore";
+import { collection, query, where, doc, getDoc, onSnapshot } from "firebase/firestore";
 import { useUser } from "@/contexts/UserContext";
 
 type UserData = {
@@ -46,16 +44,16 @@ const EmptyDashboard = () => {
   const navigate = useNavigate();
   
   return (
-    <div className="bg-white shadow-sm rounded-3xl p-10 px-16 w-[768px] h-[1210px] mx-auto">
+    <div className="bg-white shadow-sm rounded-3xl p-4 sm:p-6 md:p-10 w-full max-w-[768px] mx-auto">
       <div className="flex flex-col justify-center items-start p-0 gap-6 w-full">
         {/* Upcoming Appointments Section */}
         <div className="flex flex-col items-start p-0 gap-4 w-full">
-          <h2 className="w-full font-medium font-semibold text-base leading-6 text-[#09090B]">Aankomende afspraken</h2>
+          <h2 className="w-full font-medium font-semibold text-lg sm:text-xl leading-6 text-[#09090B]">Aankomende afspraken</h2>
           <div className="flex flex-row items-start p-0 gap-4 w-full overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-[#E4E4E7] scrollbar-track-transparent">
-            <div className="flex flex-row justify-center items-center p-3 gap-3 w-[277px] h-[96px] bg-[#F9FAFB] rounded-[6px]">
+            <div className="flex flex-row justify-center items-center p-3 gap-3 min-w-[277px] h-[96px] bg-[#F9FAFB] rounded-[6px]">
               <div className="flex flex-row items-center p-0 gap-1 w-[192px] h-6">
                 <Calendar className="w-6 h-6 text-[#71717A]" />
-                <span className="w-[164px] h-5 font-medium text-sm leading-5 text-center text-[#71717A]">
+                <span className="w-[164px] h-5 font-medium text-base leading-5 text-center text-[#71717A]">
                   Geen afspraken gepland
                 </span>
               </div>
@@ -69,23 +67,23 @@ const EmptyDashboard = () => {
             className="flex flex-row justify-center items-center p-2 gap-2 w-full h-11 bg-[#3730A3] rounded-md flex-none order-0 self-stretch flex-grow-0"
             onClick={() => navigate('/service-select')}
           >
-            <span className="w-[115px] h-5 font-medium text-sm leading-5 text-white">Nieuwe opdracht</span>
+            <span className="w-[115px] h-5 font-medium text-base leading-5 text-white">Nieuwe opdracht</span>
           </Button>
         </div>
 
         {/* Dossiers Section */}
         <div className="flex flex-col items-start p-0 gap-4 w-full">
-          <h2 className="w-[370px] h-6 font-semibold text-base leading-6 text-[#09090B]">Opdrachten</h2>
+          <h2 className="w-full font-semibold text-lg sm:text-xl leading-6 text-[#09090B]">Opdrachten</h2>
           <div className="w-full h-[872px] overflow-y-auto space-y-4 pr-2 pb-4 scrollbar-thin scrollbar-thumb-[#E4E4E7] scrollbar-track-transparent">
             <div className="flex flex-col justify-center items-center p-0 gap-4 w-full h-[374px]">
               <div className="flex flex-row justify-center items-center p-1 gap-2 w-[72px] h-[72px] bg-[#F8FAFC] rounded-full">
                 <FileText className="w-6 h-8 text-[#71717A]" />
               </div>
               <div className="flex flex-col items-center p-0 gap-1 w-full h-[48px]">
-                <h3 className="w-full h-6 font-semibold text-base leading-6 text-center text-[#71717A]">
+                <h3 className="w-full h-6 font-semibold text-lg leading-6 text-center text-[#71717A]">
                   Nog geen dossiers beschikbaar
                 </h3>
-                <p className="w-full h-5 font-normal text-sm leading-5 text-center text-[#71717A]">
+                <p className="w-full h-5 font-normal text-base leading-5 text-center text-[#71717A]">
                   Hier zie je straks je dossiers.
                 </p>
               </div>
@@ -264,33 +262,35 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen w-full bg-[#F9FAFB]">
-      <div className="box-border flex flex-row justify-between items-center p-6 px-10 w-full h-[94px] bg-white border-b border-[#E4E4E7] fixed top-0 left-0 right-0 z-50">
+      <div className="box-border flex flex-row justify-between items-center p-4 sm:p-6 px-4 sm:px-10 w-full h-[94px] bg-white border-b border-[#E4E4E7] fixed top-0 left-0 right-0 z-50">
         <div className="flex flex-row items-center p-0 gap-[42px] h-[46px]">
           <div className="flex items-center gap-[50px]">
             <img src="/Bol Expertise Logo 1.svg" alt="Bol Expertise Logo" className="w-[116px] h-[46px]" />
-            <h1 className="font-medium font-bold text-2xl leading-8 text-[#09090B]">Dashboard</h1>
+            <h1 className="hidden sm:block font-medium font-bold text-xl sm:text-2xl leading-8 text-[#09090B]">Dashboard</h1>
           </div>
         </div>
-        <div className="flex flex-row items-center p-0 gap-8 w-[238px] h-10">
-          <div className="flex flex-row items-center justify-end pr-8 gap-3 w-[87px] h-10">
+        <div className="flex flex-row items-center p-0 gap-4 sm:gap-8 w-auto sm:w-[238px] h-10">
+          <div className="flex flex-row items-center justify-end pr-4 sm:pr-8 gap-3 w-auto sm:w-[87px] h-10">
             <Button 
               variant="ghost"
-              className="flex flex-row items-center gap-2 w-10 h-10 bg-[#F8FAFC] rounded-full"
+              className="flex flex-row items-center gap-2 w-0 h-0 hover:bg-transparent"
               onClick={() => navigate('/faq')}
             >
-              <div className="flex flex-row items-center gap-2 w-10 h-10 bg-[#F8FAFC] rounded-full">
+              <div className="flex flex-row items-center p-0 gap-3 w-auto sm:w-[150px] h-10 cursor-pointer">
+                <div className="flex flex-row items-center justify-center w-10 h-10 bg-[#F8FAFC] rounded-full flex-shrink-0">
                   <img 
                     src="/question.svg" 
                     alt="Question" 
-                    className="w-[90px] h-[90px]"
+                    className="w-10 h-10"
                   />
-                  <span className="w-[35px] h-5 font-medium font-medium text-sm leading-5 text-[#09090B]">FAQs</span>
                 </div>
+                <span className="hidden sm:block w-[35px] h-5 font-medium text-sm leading-5 text-[#09090B]">FAQs</span>
+              </div>
             </Button>
           </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <div className="flex flex-row items-center p-0 gap-3 w-[150px] h-10 cursor-pointer">
+              <div className="flex flex-row items-center p-0 gap-3 w-auto sm:w-[150px] h-10 cursor-pointer">
                 <div className="flex flex-row items-center justify-center w-10 h-10 bg-[#F8FAFC] rounded-full flex-shrink-0">
                   <img 
                     src="/DashBoard Avatar.svg" 
@@ -298,7 +298,7 @@ const Dashboard = () => {
                     className="w-10 h-10 object-contain"
                   />
                 </div>
-                <span className="w-[100px] h-5 font-medium text-sm leading-5 text-[#09090B] truncate">
+                <span className="hidden sm:block w-[100px] h-5 font-medium text-base leading-5 text-[#09090B] truncate">
                   {userData ? `${userData.firstName} ${userData.lastName}` : 'Profile'}
                 </span>
               </div>
@@ -321,18 +321,18 @@ const Dashboard = () => {
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#3730A3]"></div>
           </div>
         ) : upcomingAppointments.length > 0 ? (
-          <div className="bg-white shadow-sm rounded-3xl p-10 px-16 w-[768px] h-[1210px] mx-auto">
+          <div className="bg-white shadow-sm rounded-3xl p-4 sm:p-6 md:p-10 w-full max-w-[768px] mx-auto">
             <div className="flex flex-col justify-center items-start p-0 gap-6 w-full">
               <div className="flex flex-col items-start p-0 gap-4 w-full">
-                <h2 className="w-full font-medium font-semibold text-base leading-6 text-[#09090B]">Aankomende afspraken</h2>
+                <h2 className="w-full font-medium font-semibold text-lg sm:text-xl leading-6 text-[#09090B]">Aankomende afspraken</h2>
                 <div className="flex flex-row items-start p-0 gap-4 w-full overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-[#E4E4E7] scrollbar-track-transparent">
                   {upcomingAppointments.map((appointment) => (
                     <div 
                       key={appointment.id} 
-                      className="box-border flex flex-row items-center p-3 gap-3 w-[277px] h-[96px] border border-[#E4E4E7] rounded-md flex-none order-0 flex-grow-0 cursor-pointer hover:border-[#3730A3] transition-colors"
+                      className="box-border flex flex-row items-center p-3 gap-3 min-w-[277px] h-[96px] border border-[#E4E4E7] rounded-md flex-none order-0 flex-grow-0 cursor-pointer hover:border-[#3730A3] transition-colors"
                       onClick={() => navigate('/edit-appointment', { state: { appointment } })}
                     >
-                      <div className="flex flex-row items-center p-0 gap-2 w-[277px] h-[96px]">
+                      <div className="flex flex-row items-center p-0 gap-2 w-full h-[96px]">
                         <div className="flex flex-col items-center p-0 pb-1 gap-0.5 w-[45px] h-[72px] border border-[#E4E4E7] rounded flex-none order-0 flex-grow-0">
                           <div className="flex flex-row justify-center items-center p-0.5 px-2 gap-2 w-[45px] h-5 bg-[#3730A3] flex-none order-0 flex-grow-0">
                             <span className="w-[22px] h-4 font-medium text-xs leading-4 text-white flex-none order-0 flex-grow-0">
@@ -346,16 +346,16 @@ const Dashboard = () => {
                             {appointment.day}
                           </span>
                         </div>
-                        <div className="flex flex-col items-start p-0 gap-[7px] w-[196px] h-[70px] flex-none order-1 flex-grow-1">
-                          <span className="w-[196px] h-5 font-medium text-sm leading-5 text-[#3730A3] flex-none order-0 self-stretch flex-grow-0">
+                        <div className="flex flex-col items-start p-0 gap-[7px] w-full h-[70px] flex-none order-1 flex-grow-1">
+                          <span className="w-full h-5 font-medium text-base leading-5 text-[#3730A3] flex-none order-0 self-stretch flex-grow-0">
                             {appointment.service}
                           </span>
-                          <span className="w-[196px] h-5 font-normal text-sm leading-5 text-[#09090B] flex-none order-1 self-stretch flex-grow-0">
+                          <span className="w-full h-5 font-normal text-base leading-5 text-[#09090B] flex-none order-1 self-stretch flex-grow-0">
                             {appointment.time}
                           </span>
                           <div className="flex flex-row items-center p-0 gap-1 w-[85px] h-4 flex-none order-2 flex-grow-0">
                             <MapPin className="w-4 h-4 text-[#71717A]" />
-                            <span className="w-[65px] h-4 font-normal text-xs leading-4 text-[#71717A] flex-none order-1 flex-grow-0">
+                            <span className="w-[65px] h-4 font-normal text-sm leading-4 text-[#71717A] flex-none order-1 flex-grow-0">
                               {userData?.cityAddress }
                             </span>
                           </div>
@@ -371,30 +371,34 @@ const Dashboard = () => {
                   className="flex flex-row justify-center items-center p-2 gap-2 w-full h-11 bg-[#3730A3] rounded-md flex-none order-0 self-stretch flex-grow-0"
                   onClick={() => navigate('/service-select')}
                 >
-                  <span className="w-[115px] h-5 font-medium font-medium text-sm leading-5 text-white flex-none order-1 flex-grow-0">Nieuwe opdracht</span>
+                  <span className="w-[115px] h-5 font-medium text-base leading-5 text-white flex-none order-1 flex-grow-0">Nieuwe opdracht</span>
                 </Button>
               </div>
 
               <div className="flex flex-col items-start p-0 gap-4 w-full">
-                <h2 className="w-[370px] h-6 font-medium font-semibold text-base leading-6 text-[#09090B] flex-none order-0 flex-grow-0">Opdrachten</h2>
-                <div className="w-[640px] h-[872px] overflow-y-auto space-y-4 pr-2 pb-4 scrollbar-thin scrollbar-thumb-[#E4E4E7] scrollbar-track-transparent">
+                <h2 className="w-full font-medium font-semibold text-lg sm:text-xl leading-6 text-[#09090B] flex-none order-0 flex-grow-0">Opdrachten</h2>
+                <div className="w-full h-[872px] overflow-y-auto space-y-4 pr-2 pb-4 scrollbar-thin scrollbar-thumb-[#E4E4E7] scrollbar-track-transparent">
                   {allAppointments.length > 0 ? (
                     allAppointments.map((appointment) => (
-                      <div key={appointment.id} className="flex flex-row items-center p-0 pl-3 w-full h-[100px] border border-[#E4E4E7] rounded-md flex-none order-1 self-stretch flex-grow-0">
+                      <div key={appointment.id} className="flex flex-row items-center p-0 pl-3 w-full h-auto min-h-[100px] border border-[#E4E4E7] rounded-md flex-none order-1 self-stretch flex-grow-0">
                         <div className="flex flex-row justify-center items-center p-1 gap-2 w-[60px] h-[60px] bg-[#F8FAFC] rounded-[104px] flex-none order-0 flex-grow-0">
-                          {/* Service icon placeholder */}
+                          <img 
+                            src="/Car.svg" 
+                            alt="Car" 
+                            className="w-10 h-10"
+                          />
                         </div>
-                        <div className="flex flex-row items-center p-4 px-3 flex-1 h-[100px]">
-                          <div className="flex flex-col items-start p-0 gap-1 flex-1">
-                            <span className="w-full h-5 font-medium font-medium text-sm leading-5 text-[#09090B] flex-none order-0 self-stretch flex-grow-0">{appointment.service}</span>
-                            <span className="w-full h-5 font-medium font-normal text-sm leading-5 text-[#71717A] flex-none order-1 self-stretch flex-grow-0">{appointment.time}</span>
-                            <span className="w-full h-5 font-medium font-medium text-sm leading-5 text-[#71717A] flex-none order-2 self-stretch flex-grow-0">{formatDate(appointment.date)}</span>
+                        <div className="flex flex-col sm:flex-row items-start sm:items-center p-4 px-3 flex-1 min-h-[100px] gap-4">
+                          <div className="flex flex-col items-start p-0 gap-2 flex-1">
+                            <span className="w-full font-medium text-base leading-5 text-[#09090B] break-words">{appointment.service}</span>
+                            <span className="w-full font-normal text-base leading-5 text-[#71717A] break-words">{appointment.time}</span>
+                            <span className="w-full font-medium text-base leading-5 text-[#71717A] break-words">{formatDate(appointment.date)}</span>
                           </div>
-                          <div className="flex flex-col justify-between items-end p-0 gap-[27px] w-[82px] h-[68px] flex-none order-1 self-stretch flex-grow-0">
-                            <div className={`box-border flex flex-row justify-center items-center p-0.5 px-2.5 gap-2.5 w-[92px] h-6 rounded-full flex-none order-0 flex-grow-0 ${
+                          <div className="flex flex-row sm:flex-col justify-start sm:justify-between items-start sm:items-end p-0 gap-2 flex-none">
+                            <div className={`box-border flex flex-row justify-center items-center p-0.5 px-2.5 gap-2.5 w-[92px] h-6 rounded-full flex-none ${
                               appointment.status === 'upcoming' ? 'bg-[#A3E635]' : 'bg-[#E4E4E7]'
                             }`}>
-                              <span className="w-full h-5 font-medium font-normal text-sm leading-5 text-[#09090B] text-center flex-none order-0 flex-grow-0">
+                              <span className="w-full font-medium text-base leading-5 text-[#09090B] text-center">
                                 {appointment.status === 'upcoming' ? 'Upcoming' : 'Completed'}
                               </span>
                             </div>
@@ -408,10 +412,10 @@ const Dashboard = () => {
                         <FileText className="w-6 h-8 text-[#71717A]" />
                       </div>
                       <div className="flex flex-col items-center p-0 gap-1 w-full h-[48px]">
-                        <h3 className="w-full h-6 font-semibold text-base leading-6 text-center text-[#71717A]">
+                        <h3 className="w-full h-6 font-semibold text-lg leading-6 text-center text-[#71717A]">
                           Nog geen dossiers beschikbaar
                         </h3>
-                        <p className="w-full h-5 font-normal text-sm leading-5 text-center text-[#71717A]">
+                        <p className="w-full h-5 font-normal text-base leading-5 text-center text-[#71717A]">
                           Hier zie je straks je dossiers.
                         </p>
                       </div>
@@ -431,7 +435,7 @@ const Dashboard = () => {
       {/* Logout Confirmation Dialog */}
       {showLogoutDialog && (
         <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
-          <div className="bg-white p-6 rounded-lg shadow-lg w-[425px] h-[148px] flex flex-col items-end gap-4">
+          <div className="bg-white p-4 sm:p-6 rounded-lg shadow-lg w-[90%] sm:w-[425px] h-auto sm:h-[148px] flex flex-col items-end gap-4">
             <div className="flex flex-col items-start gap-1.5 w-full">
               <h2 className="text-lg font-semibold text-[#18181B]">Uitloggen</h2>
               <p className="text-sm text-[#71717A]">Weet je zeker dat je wilt uitloggen?</p>

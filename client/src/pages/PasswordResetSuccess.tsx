@@ -1,8 +1,10 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { PasswordResetSuccessCard } from "@/components/PasswordResetSuccessCard";
 
 const PasswordResetSuccess = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const email = location.state?.email || "";
 
   const handleBack = () => {
     navigate("/forgot-password");
@@ -18,7 +20,7 @@ const PasswordResetSuccess = () => {
     alert("Reset link has been resent!");
   };
 
-  return <PasswordResetSuccessCard onBack={handleBack} onToLogin={handleToLogin} onResend={handleResend} />;
+  return <PasswordResetSuccessCard onBack={handleBack} onToLogin={handleToLogin} onResend={handleResend} email={email} />;
 };
 
 export default PasswordResetSuccess; 

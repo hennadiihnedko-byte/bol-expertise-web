@@ -14,6 +14,7 @@ type UserData = {
   streetAddress: string;
   cityAddress: string;
   postalCodeAddress: string;
+  inspectionAddress: string;
   receiveEmails: boolean;
   createdAt: string;
   updatedAt: string;

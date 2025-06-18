@@ -1,4 +1,3 @@
-import { Header } from "@/components/Header";
 import { Button } from "@/components/ui/button";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Calendar } from "@/components/ui/calendar";
@@ -128,13 +127,13 @@ const Appointment = () => {
 
   return (
     <div className="relative min-h-screen w-screen bg-[#F9FAFB]">
-      <div className="flex flex-col items-center justify-center min-h-screen py-8">
-        <div className="w-[180px] h-[70px] mb-8">
+      <div className="flex flex-col items-center justify-center min-h-screen py-4 sm:py-8">
+        <div className="w-[140px] sm:w-[180px] h-[54px] sm:h-[70px] mb-4 sm:mb-8">
           <Logo />
         </div>
         
-        <div className="flex flex-col items-start px-16 py-10 gap-8 w-[768px] bg-white shadow-sm rounded-[24px]">
-          <div className="flex flex-col justify-center items-start p-0 gap-8 w-[640px]">
+        <div className="flex flex-col items-start px-4 sm:px-8 md:px-16 py-6 sm:py-8 md:py-10 gap-6 sm:gap-8 w-full max-w-[768px] bg-white shadow-sm rounded-[24px]">
+          <div className="flex flex-col justify-center items-start p-0 gap-6 sm:gap-8 w-full max-w-[640px]">
             <Button 
               variant="ghost"
               className="flex flex-row justify-center items-center p-2 gap-2 w-10 h-10 bg-[#F4F4F5] rounded-[6px]"
@@ -147,15 +146,15 @@ const Appointment = () => {
               />
             </Button>
 
-            <div className="flex flex-col items-start p-0 gap-8 w-[640px]">
-              <div className="flex flex-col items-start p-0 gap-6 w-[640px]">
-                <div className="flex flex-col items-start p-0 gap-2 w-[640px]">
-                  <h1 className="w-[640px] font-medium font-bold text-2xl leading-8 text-[#09090B]">Afspraak plannen</h1>
-                  <p className="w-[640px] font-medium text-sm leading-5 text-[#71717A]">Ga akkoord met de door AI voorgestelde datum waarop een beschikbare expert in jouw buurt is, of kies zelf een ander moment.</p>
+            <div className="flex flex-col items-start p-0 gap-6 sm:gap-8 w-full">
+              <div className="flex flex-col items-start p-0 gap-6 w-full">
+                <div className="flex flex-col items-start p-0 gap-2 w-full">
+                  <h1 className="w-full font-medium font-bold text-xl sm:text-2xl leading-8 text-[#09090B]">Afspraak plannen</h1>
+                  <p className="w-full font-medium text-sm leading-5 text-[#71717A]">Ga akkoord met de door AI voorgestelde datum waarop een beschikbare expert in jouw buurt is, of kies zelf een ander moment.</p>
                 </div>
 
-                <div className="flex flex-col justify-center items-center p-4 gap-2 w-[640px] bg-[#F9FAFB] rounded-[16px]">
-                  <div className="flex flex-col items-start p-6 gap-4 w-[350px] bg-white border border-[#E4E4E7] rounded-[6px]">
+                <div className="flex flex-col justify-center items-center p-2 sm:p-4 gap-2 w-full bg-[#F9FAFB] rounded-[16px]">
+                  <div className="flex flex-col items-start p-4 sm:p-6 gap-4 w-full max-w-[350px] bg-white border border-[#E4E4E7] rounded-[6px]">
                     <Calendar
                       mode="single"
                       selected={date}
@@ -169,8 +168,8 @@ const Appointment = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-col items-start p-0 gap-4 w-[640px]">
-                  <h3 className="w-[640px] font-medium font-semibold text-base leading-6 text-[#09090B]">
+                <div className="flex flex-col items-start p-0 gap-4 w-full">
+                  <h3 className="w-full font-medium font-semibold text-base leading-6 text-[#09090B]">
                     Beschikbare tijdvakken
                   </h3>
                   <div className="flex flex-row flex-wrap gap-2">
@@ -194,11 +193,11 @@ const Appointment = () => {
               </div>
 
               <Button 
-                className="flex flex-row justify-center items-center px-8 py-2 gap-2 w-[640px] h-11 bg-[#3730A3] rounded-[6px] text-white font-medium font-medium text-sm leading-5"
+                className="flex flex-row justify-center items-center p-2 gap-2 w-full h-11 bg-[#3730A3] rounded-md text-white font-medium font-medium text-sm leading-5"
                 onClick={() => setShowConfirmDialog(true)}
                 disabled={!date || !selectedTime || isLoading || !isDateValidForBooking(date)}
               >
-                {isLoading ? "Bezig met verwerken..." : "Doorgaan"}
+                <span className="w-full h-5 font-medium text-sm leading-5 text-white">Afspraak bevestigen</span>
               </Button>
             </div>
           </div>

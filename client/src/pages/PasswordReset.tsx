@@ -106,36 +106,38 @@ const PasswordReset = () => {
 
   return (
     <div className="min-h-screen w-full bg-[#F9FAFB]">
-      <div className="box-border flex flex-row justify-between items-center p-6 px-10 w-full h-[94px] bg-white border-b border-[#E4E4E7] fixed top-0 left-0 right-0 z-50">
+      <div className="box-border flex flex-row justify-between items-center p-4 sm:p-6 px-4 sm:px-10 w-full h-[94px] bg-white border-b border-[#E4E4E7] fixed top-0 left-0 right-0 z-50">
         <div className="flex flex-row items-center p-0 gap-[42px] h-[46px]">
           <div className="flex items-center gap-[50px]">
             <img src="/Bol Expertise Logo 1.svg" alt="Bol Expertise Logo" className="w-[116px] h-[46px]" />
-            <h1 className="font-medium font-bold text-2xl leading-8 text-[#09090B]">My profile</h1>
+            <h1 className="hidden sm:block font-medium font-bold text-xl sm:text-2xl leading-8 text-[#09090B]">My profile</h1>
           </div>
         </div>
-        <div className="flex flex-row items-center justify-end pr-8 gap-3 w-[87px] h-10">
-            <Button 
+        <div className="flex flex-row items-center justify-end pr-4 sm:pr-8 gap-3 w-auto sm:w-[87px] h-10">
+          <Button 
               variant="ghost"
-              className="flex flex-row items-center gap-2 w-10 h-10 bg-[#F8FAFC] rounded-full"
+              className="flex flex-row items-center gap-2 w-0 h-0 hover:bg-transparent pr-8"
               onClick={() => navigate('/faq')}
             >
-              <div className="flex flex-row items-center gap-2 w-10 h-10 bg-[#F8FAFC] rounded-full">
+              <div className="flex flex-row items-center p-0 gap-3 w-auto sm:w-[150px] h-10 cursor-pointer">
+                <div className="flex flex-row items-center justify-center w-10 h-10 bg-[#F8FAFC] rounded-full flex-shrink-0">
                   <img 
                     src="/question.svg" 
                     alt="Question" 
-                    className="w-[90px] h-[90px]"
+                    className="w-10 h-10"
                   />
-                  <span className="w-[35px] h-5 font-medium font-medium text-sm leading-5 text-[#09090B]">FAQs</span>
                 </div>
+                <span className="hidden sm:block w-[35px] h-5 font-medium text-sm leading-5 text-[#09090B]">FAQs</span>
+              </div>
             </Button>
           </div>
       </div>
 
       <div className="w-full max-w-[1440px] mx-auto px-4 py-8 mt-[94px]">
-        <div className="flex flex-col items-start px-16 py-10 gap-8 w-[512px] bg-white shadow-sm rounded-[24px] mx-auto">
-          <div className="flex flex-col justify-center items-center p-0 gap-6 w-[384px]">
+        <div className="flex flex-col items-start px-4 sm:px-16 py-6 sm:py-10 gap-6 sm:gap-8 w-full sm:w-[512px] bg-white shadow-sm rounded-[24px] mx-auto">
+          <div className="flex flex-col justify-center items-center p-0 gap-6 w-full sm:w-[384px]">
             {/* Header with back button */}
-            <div className="flex flex-row justify-between items-start p-0 gap-3 w-[384px] h-10">
+            <div className="flex flex-row justify-between items-start p-0 gap-3 w-full sm:w-[384px] h-10">
               <Button 
                 variant="ghost"
                 className="flex flex-row justify-center items-center p-2 gap-2 w-10 h-10 bg-[#F4F4F5] rounded-[6px]"
@@ -150,20 +152,20 @@ const PasswordReset = () => {
             </div>
 
             {/* Title */}
-            <div className="flex flex-col items-start p-0 gap-2 w-[384px]">
-              <h1 className="w-[384px] font-bold text-2xl leading-8 text-[#09090B]">
+            <div className="flex flex-col items-start p-0 gap-2 w-full sm:w-[384px]">
+              <h1 className="w-full sm:w-[384px] font-bold text-xl sm:text-2xl leading-8 text-[#09090B]">
                 Wachtwoord wijzigen
               </h1>
             </div>
 
             {/* Form */}
-            <div className="flex flex-col justify-end items-start p-0 gap-4 w-[384px]">
+            <div className="flex flex-col justify-end items-start p-0 gap-4 w-full sm:w-[384px]">
               {/* Old Password */}
-              <div className="flex flex-col items-start p-0 gap-2 w-[384px]">
-                <Label className="w-[384px] h-5 font-medium text-sm leading-5 text-[#09090B]">
+              <div className="flex flex-col items-start p-0 gap-2 w-full sm:w-[384px]">
+                <Label className="w-full sm:w-[384px] h-5 font-medium text-sm leading-5 text-[#09090B]">
                   Oud wachtwoord
                 </Label>
-                <div className="flex flex-row items-center w-[384px] h-10 bg-white border border-[#E4E4E7] rounded-[6px]">
+                <div className="flex flex-row items-center w-full sm:w-[384px] h-10 bg-white border border-[#E4E4E7] rounded-[6px]">
                   <Input
                     type={showOldPassword ? "text" : "password"}
                     className="flex-1 border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
@@ -185,11 +187,11 @@ const PasswordReset = () => {
               </div>
 
               {/* New Password */}
-              <div className="flex flex-col items-start p-0 gap-2 w-[384px]">
-                <Label className="w-[384px] h-5 font-medium text-sm leading-5 text-[#09090B]">
+              <div className="flex flex-col items-start p-0 gap-2 w-full sm:w-[384px]">
+                <Label className="w-full sm:w-[384px] h-5 font-medium text-sm leading-5 text-[#09090B]">
                   Nieuw wachtwoord
                 </Label>
-                <div className="flex flex-row items-center w-[384px] h-10 bg-white border border-[#E4E4E7] rounded-[6px]">
+                <div className="flex flex-row items-center w-full sm:w-[384px] h-10 bg-white border border-[#E4E4E7] rounded-[6px]">
                   <Input
                     type={showNewPassword ? "text" : "password"}
                     className="flex-1 border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
@@ -211,11 +213,11 @@ const PasswordReset = () => {
               </div>
 
               {/* Confirm Password */}
-              <div className="flex flex-col items-start p-0 gap-2 w-[384px]">
-                <Label className="w-[384px] h-5 font-medium text-sm leading-5 text-[#09090B]">
+              <div className="flex flex-col items-start p-0 gap-2 w-full sm:w-[384px]">
+                <Label className="w-full sm:w-[384px] h-5 font-medium text-sm leading-5 text-[#09090B]">
                   Bevestig nieuw wachtwoord
                 </Label>
-                <div className="flex flex-row items-center w-[384px] h-10 bg-white border border-[#E4E4E7] rounded-[6px]">
+                <div className="flex flex-row items-center w-full sm:w-[384px] h-10 bg-white border border-[#E4E4E7] rounded-[6px]">
                   <Input
                     type={showConfirmPassword ? "text" : "password"}
                     className="flex-1 border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
@@ -237,11 +239,11 @@ const PasswordReset = () => {
               </div>
 
               {error && (
-                <p className="w-[384px] text-sm text-red-500">{error}</p>
+                <p className="w-full sm:w-[384px] text-sm text-red-500">{error}</p>
               )}
 
               {/* Password Requirements */}
-              <p className="w-[327px] text-sm leading-5 text-[#71717A]">
+              <p className="w-full sm:w-[327px] text-sm leading-5 text-[#71717A]">
                 We raden aan een wachtwoord te kiezen dat:
                 <div className="flex items-start pl-2 gap-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-[#71717A] mt-2"></div>
@@ -263,7 +265,7 @@ const PasswordReset = () => {
 
               {/* Submit Button */}
               <Button 
-                className="flex flex-row justify-center items-center px-8 py-2 gap-2 w-[354px] h-11 bg-[#3730A3] rounded-[6px] text-white font-medium text-sm leading-5"
+                className="flex flex-row justify-center items-center px-8 py-2 gap-2 w-full sm:w-[354px] h-11 bg-[#3730A3] rounded-[6px] text-white font-medium text-sm leading-5"
                 onClick={handleSubmit}
                 disabled={isLoading}
               >
@@ -271,7 +273,7 @@ const PasswordReset = () => {
               </Button>
 
               {/* Warning Message */}
-              <p className="w-[384px] text-[12.5px] leading-4 text-center text-[#DC2626]">
+              <p className="w-full sm:w-[384px] text-[12.5px] leading-4 text-center text-[#DC2626]">
                 Na het wijzigen van je wachtwoord, word je automatisch uitgelogd. Log opnieuw in met je nieuwe wachtwoord om de wijziging te bevestigen.
               </p>
             </div>

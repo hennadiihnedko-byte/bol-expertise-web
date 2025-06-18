@@ -81,36 +81,36 @@ const Profile = () => {
 
   return (
     <div className="min-h-screen w-full bg-[#F9FAFB]">
-      <div className="box-border flex flex-row justify-between items-center p-6 px-10 w-full h-[94px] bg-white border-b border-[#E4E4E7] fixed top-0 left-0 right-0 z-50">
-        <div className="flex flex-row items-center p-0 gap-[42px] h-[46px]">
-          <div className="flex items-center gap-[50px]">
-            <img src="/Bol Expertise Logo 1.svg" alt="Bol Expertise Logo" className="w-[116px] h-[46px]" />
-            <h1 className="font-medium font-bold text-2xl leading-8 text-[#09090B]">My profile</h1>
+      <div className="box-border flex flex-row justify-between items-center p-4 sm:p-6 px-4 sm:px-10 w-full h-[94px] bg-white border-b border-[#E4E4E7] fixed top-0 left-0 right-0 z-50">
+        <div className="flex flex-row items-center p-0 gap-4 sm:gap-[42px] h-[46px]">
+          <div className="flex items-center gap-4 sm:gap-[50px]">
+            <img src="/Bol Expertise Logo 1.svg" alt="Bol Expertise Logo" className="w-[90px] sm:w-[116px] h-[36px] sm:h-[46px]" />
+            <h1 className="font-medium font-bold text-xl sm:text-2xl leading-8 text-[#09090B]">My profile</h1>
           </div>
         </div>
-        <div className="flex flex-row items-center justify-end pr-8 gap-3 w-[87px] h-10">
-            <Button 
-              variant="ghost"
-              className="flex flex-row items-center gap-2 w-10 h-10 bg-[#F8FAFC] rounded-full"
-              onClick={() => navigate('/faq')}
-            >
-              <div className="flex flex-row items-center gap-2 w-10 h-10 bg-[#F8FAFC] rounded-full">
-                  <img 
-                    src="/question.svg" 
-                    alt="Question" 
-                    className="w-[90px] h-[90px]"
-                  />
-                  <span className="w-[35px] h-5 font-medium font-medium text-sm leading-5 text-[#09090B]">FAQs</span>
-                </div>
-            </Button>
-          </div>
+        <div className="flex flex-row items-center justify-end pr-4 sm:pr-8 gap-3 w-[87px] h-10">
+          <Button 
+            variant="ghost"
+            className="flex flex-row items-center gap-2 w-10 h-10 bg-[#F8FAFC] rounded-full"
+            onClick={() => navigate('/faq')}
+          >
+            <div className="flex flex-row items-center gap-2 w-10 h-10 bg-[#F8FAFC] rounded-full">
+              <img 
+                src="/question.svg" 
+                alt="Question" 
+                className="w-[90px] h-[90px]"
+              />
+              <span className="hidden sm:block w-[35px] h-5 font-medium font-medium text-sm leading-5 text-[#09090B]">FAQs</span>
+            </div>
+          </Button>
+        </div>
       </div>
 
       <div className="w-full max-w-[1440px] mx-auto px-4 py-8 mt-[94px]">
-        <div className="flex flex-col items-start px-16 py-10 gap-8 w-[512px] bg-white shadow-sm rounded-[24px] mx-auto">
-          <div className="flex flex-col justify-center items-center p-0 gap-6 w-[384px]">
+        <div className="flex flex-col items-start px-4 sm:px-8 md:px-16 py-6 sm:py-8 md:py-10 gap-6 sm:gap-8 w-full max-w-[512px] bg-white shadow-sm rounded-[24px] mx-auto">
+          <div className="flex flex-col justify-center items-center p-0 gap-6 w-full max-w-[384px]">
             {/* Header with back button and avatar */}
-            <div className="flex flex-row justify-between items-start p-0 gap-3 w-[384px] h-[90px]">
+            <div className="flex flex-row justify-between items-start p-0 gap-3 w-full h-[90px]">
               <Button 
                 variant="ghost"
                 className="flex flex-row justify-center items-center p-2 gap-2 w-10 h-10 bg-[#F4F4F5] rounded-[6px]"
@@ -133,22 +133,22 @@ const Profile = () => {
             </div>
 
             {/* User Info */}
-            <div className="flex flex-col items-center p-0 gap-8 w-[384px]">
-              <div className="flex flex-col items-center p-0 gap-2 w-[384px]">
-                <h1 className="w-[384px] font-medium font-semibold text-lg leading-7 text-[#09090B] text-center">
+            <div className="flex flex-col items-center p-0 gap-6 sm:gap-8 w-full">
+              <div className="flex flex-col items-center p-0 gap-2 w-full">
+                <h1 className="w-full font-medium font-semibold text-lg leading-7 text-[#09090B] text-center">
                   {userData ? `${userData.firstName} ${userData.lastName}` : 'Loading...'}
                 </h1>
-                <div className="flex flex-col items-center p-0 gap-1 w-[384px]">
-                  <p className="w-[384px] font-medium text-sm leading-5 text-[#71717A] text-center">
+                <div className="flex flex-col items-center p-0 gap-1 w-full">
+                  <p className="w-full font-medium text-sm leading-5 text-[#71717A] text-center">
                     {userData?.companyName || 'Loading...'}
                   </p>
-                  <p className="w-[384px] font-medium text-sm leading-5 text-[#71717A] text-center">
+                  <p className="w-full font-medium text-sm leading-5 text-[#71717A] text-center">
                     {userData?.inspectionAddress || 'Loading...'}
                   </p>
-                  <p className="w-[384px] font-medium text-sm leading-5 text-[#71717A] text-center">
+                  <p className="w-full font-medium text-sm leading-5 text-[#71717A] text-center">
                     {userData?.email || 'Loading...'}
                   </p>
-                  <p className="w-[384px] font-medium text-sm leading-5 text-[#71717A] text-center">
+                  <p className="w-full font-medium text-sm leading-5 text-[#71717A] text-center">
                     {userData ? `${userData.phoneCode} ${userData.phone}` : 'Loading...'}
                   </p>
                 </div>
@@ -156,10 +156,10 @@ const Profile = () => {
             </div>
 
             {/* Menu Items */}
-            <div className="flex flex-col items-start p-0 w-[384px]">
+            <div className="flex flex-col items-start p-0 w-full">
               {/* Edit Contact Info */}
               <div 
-                className="flex flex-row justify-between items-center py-4 w-[384px] border-b border-[#E4E4E7] cursor-pointer"
+                className="flex flex-row justify-between items-center py-4 w-full border-b border-[#E4E4E7] cursor-pointer"
                 onClick={() => navigate('/editprofile')}
               >
                 <div className="flex flex-row items-center gap-3.5">
@@ -177,7 +177,7 @@ const Profile = () => {
 
               {/* Password */}
               <div 
-                className="flex flex-row justify-between items-center py-4 w-[384px] border-b border-[#E4E4E7] cursor-pointer"
+                className="flex flex-row justify-between items-center py-4 w-full border-b border-[#E4E4E7] cursor-pointer"
                 onClick={() => navigate('/passwordreset')}
               >
                 <div className="flex flex-row items-center gap-3.5">
@@ -195,7 +195,7 @@ const Profile = () => {
 
               {/* Privacy */}
               <div 
-                className="flex flex-row justify-between items-center py-4 w-[384px] border-b border-[#E4E4E7] cursor-pointer"
+                className="flex flex-row justify-between items-center py-4 w-full border-b border-[#E4E4E7] cursor-pointer"
                 onClick={() => navigate('/privacy')}
               >
                 <div className="flex flex-row items-center gap-3.5">
@@ -213,7 +213,7 @@ const Profile = () => {
 
               {/* Terms */}
               <div 
-                className="flex flex-row justify-between items-center py-4 w-[384px] border-b border-[#E4E4E7] cursor-pointer"
+                className="flex flex-row justify-between items-center py-4 w-full border-b border-[#E4E4E7] cursor-pointer"
                 onClick={() => navigate('/terms')}
               >
                 <div className="flex flex-row items-center gap-3.5">
@@ -231,7 +231,7 @@ const Profile = () => {
 
               {/* FAQ */}
               <div 
-                className="flex flex-row justify-between items-center py-4 w-[384px] border-b border-[#E4E4E7] cursor-pointer"
+                className="flex flex-row justify-between items-center py-4 w-full border-b border-[#E4E4E7] cursor-pointer"
                 onClick={() => navigate('/faq')}
               >
                 <div className="flex flex-row items-center gap-3.5">
@@ -249,7 +249,7 @@ const Profile = () => {
 
               {/* Logout */}
               <div 
-                className="flex flex-row justify-between items-center py-4 w-[384px] cursor-pointer"
+                className="flex flex-row justify-between items-center py-4 w-full cursor-pointer"
                 onClick={() => setShowLogoutDialog(true)}
               >
                 <div className="flex flex-row items-center gap-3.5">

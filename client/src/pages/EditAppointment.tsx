@@ -1,4 +1,3 @@
-import { Header } from "@/components/Header";
 import { Button } from "@/components/ui/button";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Calendar } from "@/components/ui/calendar";
@@ -7,7 +6,7 @@ import { format, addDays, isBefore, startOfDay } from "date-fns";
 import { nl } from "date-fns/locale";
 import { Logo } from "@/components/Logo";
 import { auth, db } from "@/lib/firebase";
-import { doc, getDoc, collection, updateDoc, deleteDoc } from "firebase/firestore";
+import { doc, getDoc, updateDoc, deleteDoc } from "firebase/firestore";
 import { useToast } from "@/components/ui/use-toast";
 import { X, Trash2 } from "lucide-react";
 
@@ -155,13 +154,13 @@ const EditAppointment = () => {
 
   return (
     <div className="relative min-h-screen w-screen bg-[#F9FAFB]">
-      <div className="flex flex-col items-center justify-center min-h-screen py-8">
-        <div className="w-[180px] h-[70px] mb-8">
+      <div className="flex flex-col items-center justify-center min-h-screen py-4 sm:py-8">
+        <div className="w-[140px] sm:w-[180px] h-[54px] sm:h-[70px] mb-4 sm:mb-8">
           <Logo />
         </div>
         
-        <div className="flex flex-col items-start px-16 py-10 gap-8 w-[768px] bg-white shadow-sm rounded-[24px]">
-          <div className="flex flex-col justify-center items-start p-0 gap-8 w-[640px]">
+        <div className="flex flex-col items-start px-4 sm:px-8 md:px-16 py-6 sm:py-10 gap-6 sm:gap-8 w-full max-w-[768px] bg-white shadow-sm rounded-[24px]">
+          <div className="flex flex-col justify-center items-start p-0 gap-6 sm:gap-8 w-full">
             <div className="flex justify-between items-center w-full h-10">
               <Button 
                 variant="ghost"
@@ -171,7 +170,7 @@ const EditAppointment = () => {
                 <img 
                   src="/arrow_left.svg" 
                   alt="arrow_left" 
-                  className="w-90 h-90"
+                  className="w-5 h-5 sm:w-6 sm:h-6"
                 />
               </Button>
               <Button
@@ -183,24 +182,24 @@ const EditAppointment = () => {
               </Button>
             </div>
 
-            <div className="flex flex-col items-start p-0 gap-8 w-[640px]">
-              <div className="flex flex-col items-start p-0 gap-6 w-[640px]">
-                <div className="flex flex-col items-start p-0 gap-2 w-[640px]">
-                  <h1 className="w-[640px] font-medium font-bold text-2xl leading-8 text-[#09090B]">
+            <div className="flex flex-col items-start p-0 gap-6 sm:gap-8 w-full">
+              <div className="flex flex-col items-start p-0 gap-4 sm:gap-6 w-full">
+                <div className="flex flex-col items-start p-0 gap-2 w-full">
+                  <h1 className="w-full font-medium font-bold text-xl sm:text-2xl leading-7 sm:leading-8 text-[#09090B]">
                     {appointmentData ? (() => {
                       const [year, month, day] = appointmentData.date.split('-').map(Number);
                       const date = new Date(year, month - 1, day);
                       return `${date.getDate()} ${date.toLocaleString('nl-NL', { month: 'long' })}, ${appointmentData.time}`;
                     })() : 'Afspraak bewerken'}
                   </h1>
-                  <p className="w-[640px] font-medium text-lg leading-6 text-[#09090B]">
+                  <p className="w-full font-medium text-base sm:text-lg leading-6 text-[#09090B]">
                     {appointmentData?.service}
                   </p>
-                  <p className="w-[640px] font-medium text-sm leading-5 text-[#71717A]">Verwijder uw afspraak rechts boven of kies een ander moment.</p>
+                  <p className="w-full font-medium text-sm leading-5 text-[#71717A]">Verwijder uw afspraak rechts boven of kies een ander moment.</p>
                 </div>
 
-                <div className="flex flex-col justify-center items-center p-4 gap-2 w-[640px] bg-[#F9FAFB] rounded-[16px]">
-                  <div className="flex flex-col items-start p-6 gap-4 w-[350px] bg-white border border-[#E4E4E7] rounded-[6px]">
+                <div className="flex flex-col justify-center items-center p-2 sm:p-4 gap-2 w-full bg-[#F9FAFB] rounded-[16px]">
+                  <div className="flex flex-col items-start p-3 sm:p-6 gap-4 w-full max-w-[350px] bg-white border border-[#E4E4E7] rounded-[6px]">
                     <Calendar
                       mode="single"
                       selected={date}
@@ -214,8 +213,8 @@ const EditAppointment = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-col items-start p-0 gap-4 w-[640px]">
-                  <h3 className="w-[640px] font-medium font-semibold text-base leading-6 text-[#09090B]">
+                <div className="flex flex-col items-start p-0 gap-4 w-full">
+                  <h3 className="w-full font-medium font-semibold text-base leading-6 text-[#09090B]">
                     Beschikbare tijdvakken
                   </h3>
                   <div className="flex flex-row flex-wrap gap-2">
@@ -223,7 +222,7 @@ const EditAppointment = () => {
                       <Button
                         key={time}
                         variant={selectedTime === time ? "default" : "outline"}
-                        className={`font-medium font-medium text-sm leading-5 ${
+                        className={`font-medium text-sm leading-5 ${
                           selectedTime === time 
                             ? "bg-[#09090B] text-white" 
                             : "bg-white text-[#09090B] border-[#E4E4E7]"
@@ -239,7 +238,7 @@ const EditAppointment = () => {
               </div>
 
               <Button 
-                className="flex flex-row justify-center items-center px-8 py-2 gap-2 w-[640px] h-11 bg-[#3730A3] rounded-[6px] text-white font-medium font-medium text-sm leading-5"
+                className="flex flex-row justify-center items-center px-8 py-2 gap-2 w-full h-11 bg-[#3730A3] rounded-[6px] text-white font-medium text-sm leading-5"
                 onClick={() => setShowConfirmDialog(true)}
                 disabled={!date || !selectedTime || isLoading || !isDateValidForBooking(date)}
               >
@@ -252,8 +251,8 @@ const EditAppointment = () => {
 
       {/* Confirmation Dialog */}
       {showConfirmDialog && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
-          <div className="bg-white p-6 rounded-lg shadow-lg w-[425px] h-[148px] flex flex-col items-end gap-4">
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50 p-4">
+          <div className="bg-white p-4 sm:p-6 rounded-lg shadow-lg w-full max-w-[425px] h-auto min-h-[148px] flex flex-col items-end gap-4">
             <div className="flex flex-col items-start gap-1.5 w-full">
               <h2 className="text-lg font-semibold text-[#18181B]">Afspraak bevestigen</h2>
               <p className="text-sm text-[#71717A]">Weet je zeker dat je deze wijzigingen wilt opslaan?</p>
@@ -289,8 +288,8 @@ const EditAppointment = () => {
 
       {/* Delete Confirmation Dialog */}
       {showDeleteDialog && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
-          <div className="bg-white p-6 rounded-lg shadow-lg w-[425px] h-[148px] flex flex-col items-end gap-4">
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50 p-4">
+          <div className="bg-white p-4 sm:p-6 rounded-lg shadow-lg w-full max-w-[425px] h-auto min-h-[148px] flex flex-col items-end gap-4">
             <div className="flex flex-col items-start gap-1.5 w-full">
               <h2 className="text-lg font-semibold text-[#18181B]">Afspraak verwijderen</h2>
               <p className="text-sm text-[#71717A]">Weet je zeker dat je deze afspraak wilt verwijderen?</p>
@@ -324,7 +323,7 @@ const EditAppointment = () => {
         </div>
       )}
 
-      <div className="w-full flex justify-center items-center">
+      <div className="w-full flex justify-center items-center mt-4 sm:mt-8">
         <p className="font-medium text-sm leading-5 text-center text-[#71717A]">
           © 2025 Bol Expertise. Alle rechten voorbehouden.
         </p>

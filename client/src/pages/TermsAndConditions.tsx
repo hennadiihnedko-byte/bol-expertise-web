@@ -7,40 +7,39 @@ const TermsAndConditions = () => {
   return (
     <div className="min-h-screen w-full bg-[#F9FAFB] flex flex-col">
       {/* Header Bar */}
-      <div className="box-border flex flex-row justify-between items-center p-6 px-10 w-full h-[94px] bg-white border-b border-[#E4E4E7] fixed top-0 left-0 right-0 z-50">
+      <div className="box-border flex flex-row justify-between items-center p-4 sm:p-6 px-4 sm:px-10 w-full h-[94px] bg-white border-b border-[#E4E4E7] fixed top-0 left-0 right-0 z-50">
         <div className="flex flex-row items-center p-0 gap-[42px] h-[46px]">
           <div className="flex items-center gap-[50px]">
             <img src="/Bol Expertise Logo 1.svg" alt="Bol Expertise Logo" className="w-[116px] h-[46px]" />
-            <h1 className="font-medium font-bold text-2xl leading-8 text-[#09090B]">My profile</h1>
+            <h1 className="hidden sm:block font-medium font-bold text-xl sm:text-2xl leading-8 text-[#09090B]">My profile</h1>
           </div>
         </div>
-        <div className="flex flex-row items-center justify-end pr-8 gap-3 w-[87px] h-10">
-            <Button 
+        <div className="flex flex-row items-center justify-end pr-4 sm:pr-8 gap-3 w-auto sm:w-[87px] h-10">
+          <Button 
               variant="ghost"
-              className="flex flex-row items-center gap-2 w-10 h-10 bg-[#F8FAFC] rounded-full"
+              className="flex flex-row items-center gap-2 w-0 h-0 hover:bg-transparent pr-8"
               onClick={() => navigate('/faq')}
             >
-              <div className="flex flex-row items-center gap-2 w-10 h-10 bg-[#F8FAFC] rounded-full">
+              <div className="flex flex-row items-center p-0 gap-3 w-auto sm:w-[150px] h-10 cursor-pointer">
+                <div className="flex flex-row items-center justify-center w-10 h-10 bg-[#F8FAFC] rounded-full flex-shrink-0">
                   <img 
                     src="/question.svg" 
                     alt="Question" 
-                    className="w-[90px] h-[90px]"
+                    className="w-10 h-10"
                   />
-                  <span className="w-[35px] h-5 font-medium font-medium text-sm leading-5 text-[#09090B]">FAQs</span>
                 </div>
+                <span className="hidden sm:block w-[35px] h-5 font-medium text-sm leading-5 text-[#09090B]">FAQs</span>
+              </div>
             </Button>
           </div>
       </div>
 
       {/* Main Content */}
       <div className="w-full max-w-[1440px] mx-auto px-4 py-8 mt-[94px] flex-1">
-        <div
-          className="flex flex-col items-start p-[40px_64px] gap-8 w-[768px] h-[1360px] bg-white shadow-sm rounded-[24px] mx-auto"
-          style={{ padding: '40px 64px' }}
-        >
-          <div className="flex flex-col justify-center items-center p-0 gap-6 w-[640px] h-[1280px] self-center">
+        <div className="flex flex-col items-start p-4 sm:p-[40px_64px] gap-6 sm:gap-8 w-full sm:w-[768px] bg-white shadow-sm rounded-[24px] mx-auto">
+          <div className="flex flex-col justify-center items-center p-0 gap-6 w-full sm:w-[640px] self-center">
             {/* Header with back button */}
-            <div className="flex flex-row justify-between items-start p-0 gap-3 w-[640px] h-10">
+            <div className="flex flex-row justify-between items-start p-0 gap-3 w-full sm:w-[640px] h-10">
               <Button
                 variant="ghost"
                 className="flex flex-row justify-center items-center p-2 gap-2 w-10 h-10 bg-[#F4F4F5] rounded-[6px]"
@@ -55,13 +54,13 @@ const TermsAndConditions = () => {
             </div>
 
             {/* Title */}
-            <div className="flex flex-col items-start p-0 gap-2 w-[640px] h-8">
-              <h1 className="w-[640px] h-8 font-bold text-2xl leading-8 text-[#09090B] mb-5">Algemene voorwaarden</h1>
+            <div className="flex flex-col items-start p-0 gap-2 w-full sm:w-[640px]">
+              <h1 className="w-full sm:w-[640px] font-bold text-xl sm:text-2xl leading-8 text-[#09090B] mb-5">Algemene voorwaarden</h1>
               <p className="font-bold text-sm text-[#09090B] mb-6">Laatst bijgewerkt: 21 mei 2025</p>
             </div>
 
             {/* Content */}
-            <div className="flex flex-col items-start pt-12 w-[640px] h-[1160px]">
+            <div className="flex flex-col items-start pt-6 sm:pt-12 w-full sm:w-[640px]">
               <p className="text-sm text-[#09090B] mb-6">
                   Van toepassing op het gebruik van de mobiele applicatie Bol Expertise, aangeboden door Reckers & Co, gevestigd te Dordrecht, Nederland.
               </p>
