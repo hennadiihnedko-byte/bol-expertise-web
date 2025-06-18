@@ -24,6 +24,7 @@ type UserData = {
   phone: string;
   phoneCode: string;
   inspectionAddress: string;
+  cityAddress: string;
   receiveEmails: boolean;
   createdAt: string;
   updatedAt: string;
@@ -34,7 +35,6 @@ type Appointment = {
   date: string;
   time: string;
   service: string;
-  location: string;
   status: "upcoming" | "completed" | "cancelled";
   month: string;
   day: string;
@@ -327,7 +327,11 @@ const Dashboard = () => {
                 <h2 className="w-full font-medium font-semibold text-base leading-6 text-[#09090B]">Aankomende afspraken</h2>
                 <div className="flex flex-row items-start p-0 gap-4 w-full overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-[#E4E4E7] scrollbar-track-transparent">
                   {upcomingAppointments.map((appointment) => (
-                    <div key={appointment.id} className="box-border flex flex-row items-center p-3 gap-3 w-[277px] h-[96px] border border-[#E4E4E7] rounded-md flex-none order-0 flex-grow-0">
+                    <div 
+                      key={appointment.id} 
+                      className="box-border flex flex-row items-center p-3 gap-3 w-[277px] h-[96px] border border-[#E4E4E7] rounded-md flex-none order-0 flex-grow-0 cursor-pointer hover:border-[#3730A3] transition-colors"
+                      onClick={() => navigate('/edit-appointment', { state: { appointment } })}
+                    >
                       <div className="flex flex-row items-center p-0 gap-2 w-[277px] h-[96px]">
                         <div className="flex flex-col items-center p-0 pb-1 gap-0.5 w-[45px] h-[72px] border border-[#E4E4E7] rounded flex-none order-0 flex-grow-0">
                           <div className="flex flex-row justify-center items-center p-0.5 px-2 gap-2 w-[45px] h-5 bg-[#3730A3] flex-none order-0 flex-grow-0">
@@ -352,7 +356,7 @@ const Dashboard = () => {
                           <div className="flex flex-row items-center p-0 gap-1 w-[85px] h-4 flex-none order-2 flex-grow-0">
                             <MapPin className="w-4 h-4 text-[#71717A]" />
                             <span className="w-[65px] h-4 font-normal text-xs leading-4 text-[#71717A] flex-none order-1 flex-grow-0">
-                              {appointment.location}
+                              {userData?.cityAddress }
                             </span>
                           </div>
                         </div>

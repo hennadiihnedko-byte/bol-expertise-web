@@ -10,6 +10,7 @@ import ForgotPassword from "./pages/ForgotPassword";
 import Dashboard from "./pages/Dashboard";
 import ServiceSelect from "./pages/ServiceSelect";
 import Appointment from "./pages/Appointment";
+import EditAppointment from "./pages/EditAppointment";
 import Verify from "./pages/Verify";
 import PasswordResetSuccess from "./pages/PasswordResetSuccess";
 import EditProfile from "./pages/EditProfile";
@@ -53,6 +54,11 @@ const App = () => (
             <Route path="/appointment" element={
               <ProtectedRoute>
                 <Appointment />
+              </ProtectedRoute>
+            } />
+            <Route path="/edit-appointment" element={
+              <ProtectedRoute>
+                <EditAppointment />
               </ProtectedRoute>
             } />
             <Route path="/verify" element={

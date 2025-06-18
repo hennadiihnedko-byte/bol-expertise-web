@@ -1,4 +1,4 @@
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, FacebookAuthProvider } from "firebase/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -142,6 +142,61 @@ export const AuthCard = ({ mode, onToggleMode, onForgotPassword, onLogin }: Auth
     }
   };
 
+  const handleFacebookSignIn = async () => {
+    try {
+      setIsLoading(true);
+      const provider = new FacebookAuthProvider();
+      const result = await signInWithPopup(auth, provider);
+      
+      // Check if user data exists in Firestore
+      const userDoc = await getDoc(doc(db, 'users', result.user.uid));
+      
+      if (userDoc.exists()) {
+        if (onLogin) {
+          onLogin();
+        }
+        
+        toast({
+          title: "Succesvol ingelogd",
+          description: "Je bent succesvol ingelogd met Facebook.",
+        });
+        
+        // Navigate to dashboard if user data exists
+        navigate('/dashboard');
+      } else {
+        // Navigate to appointment page if no user data exists
+        navigate('/service-select');
+      }
+    } catch (error: any) {
+      let errorMessage = "Er is een fout opgetreden bij het inloggen met Facebook.";
+      
+      switch (error.code) {
+        case 'auth/popup-closed-by-user':
+          errorMessage = "Het inlogvenster is gesloten voordat het inloggen was voltooid.";
+          break;
+        case 'auth/popup-blocked':
+          errorMessage = "Het inlogvenster is geblokkeerd door de browser.";
+          break;
+        case 'auth/cancelled-popup-request':
+          errorMessage = "Het inlogvenster is geannuleerd.";
+          break;
+        case 'auth/account-exists-with-different-credential':
+          errorMessage = "Er bestaat al een account met dit e-mailadres.";
+          break;
+        default:
+          errorMessage = error.message;
+      }
+      
+      toast({
+        variant: "destructive",
+        title: "Inloggen mislukt",
+        description: errorMessage,
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <div className="flex flex-col justify-center items-center p-0 gap-10 absolute w-[512px] h-[804px] left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2">
       {/* Logo */}
@@ -178,10 +233,13 @@ export const AuthCard = ({ mode, onToggleMode, onForgotPassword, onLogin }: Auth
           <Button 
             variant="outline" 
             className="flex flex-row justify-center items-center p-2 gap-2 w-[384px] h-10 bg-white border border-zinc-200 rounded-md font-inter font-medium text-sm leading-5 text-zinc-950"
-            disabled={true}
+            onClick={handleFacebookSignIn}
+            disabled={isLoading}
           >
             <img src="/Facebook.svg" alt="Facebook" className="w-4 h-4" />
-            {isLogin ? "Inloggen met Facebook" : "Aanmelden met Facebook"}
+            {isLoading 
+              ? "Bezig met inloggen..." 
+              : (isLogin ? "Inloggen met Facebook" : "Aanmelden met Facebook")}
           </Button>
         </div>
 
