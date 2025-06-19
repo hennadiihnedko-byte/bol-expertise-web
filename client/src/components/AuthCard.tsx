@@ -200,7 +200,7 @@ export const AuthCard = ({ mode, onToggleMode, onForgotPassword, onLogin }: Auth
   return (
     <div className="flex flex-col justify-start sm:justify-center items-center p-4 sm:p-0 gap-6 sm:gap-10 w-full max-w-[512px] min-h-screen sm:min-h-0 h-auto sm:h-[804px] relative sm:absolute left-1/2 -translate-x-1/2 top-0 sm:top-1/2 sm:-translate-y-1/2 overflow-y-auto">
       {/* Logo */}
-      <div className="pt-4 sm:pt-0">
+      <div className="pt-4 sm:pt-0 hidden sm:block">
         <Logo />
       </div>
 
