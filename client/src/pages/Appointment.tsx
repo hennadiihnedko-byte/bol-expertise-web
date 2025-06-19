@@ -33,7 +33,6 @@ const Appointment = () => {
   const [date, setDate] = useState<Date | undefined>(getDefaultDate());
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   const [serviceData, setServiceData] = useState<{ quantity: number; service: string } | null>(null);
 
   // Track the currently displayed month in the calendar
@@ -232,7 +231,7 @@ const Appointment = () => {
 
               <Button 
                 className="flex flex-row justify-center items-center p-2 gap-2 w-full h-11 bg-[#3730A3] rounded-md text-white font-medium font-medium text-sm leading-5"
-                onClick={() => setShowConfirmDialog(true)}
+                onClick={handleSubmit}
                 disabled={!date || !selectedTime || isLoading || !isDateValidForBooking(date)}
               >
                 <span className="w-full h-5 font-medium text-sm leading-5 text-white">Afspraak bevestigen</span>
@@ -241,43 +240,6 @@ const Appointment = () => {
           </div>
         </div>
       </div>
-
-      {/* Confirmation Dialog */}
-      {showConfirmDialog && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
-          <div className="bg-white p-6 rounded-lg shadow-lg w-[425px] h-[148px] flex flex-col items-end gap-4">
-            <div className="flex flex-col items-start gap-1.5 w-full">
-              <h2 className="text-lg font-semibold text-[#18181B]">Afspraak bevestigen</h2>
-              <p className="text-sm text-[#71717A]">Weet je zeker dat je deze afspraak wilt maken?</p>
-            </div>
-            <div className="flex flex-row gap-4">
-              <Button 
-                variant="outline" 
-                onClick={() => setShowConfirmDialog(false)}
-                className="bg-[#F4F4F5] text-[#18181B]"
-              >
-                Annuleren
-              </Button>
-              <Button 
-                variant="default" 
-                onClick={() => {
-                  setShowConfirmDialog(false);
-                  handleSubmit();
-                }}
-                className="bg-[#3730A3] text-white"
-              >
-                Bevestigen
-              </Button>
-            </div>
-            <button 
-              className="absolute top-4 right-4"
-              onClick={() => setShowConfirmDialog(false)}
-            >
-              <X className="w-4 h-4 text-[#18181B]" />
-            </button>
-          </div>
-        </div>
-      )}
 
       <div className="w-full flex justify-center items-center">
         <p className="font-medium text-sm leading-5 text-center text-[#71717A]">
