@@ -128,9 +128,14 @@ const Verify = () => {
   };
 
   const isPhoneValid = (phone: string) => {
-    // Dutch phone numbers: 10 digits, can start with 6 (mobile) or 1 (landline)
+    // Remove all non-digit characters
     const cleaned = phone.replace(/\D/g, "");
-    return cleaned.length === 10 && (/^(6|1)/.test(cleaned));
+    // Accept +316... or 06... for mobile, and +31[1-9]... or 0[1-9]... for landline
+    if (cleaned.startsWith("316") && cleaned.length === 11) return true; // +316...
+    if (cleaned.startsWith("6") && cleaned.length === 9) return true;    // 6...
+    if (cleaned.startsWith("0") && cleaned.length === 10) return true;   // 0[1-9]...
+    if (cleaned.startsWith("31") && cleaned.length === 11 && cleaned[2] !== '6') return true; // +31[1-9]... (landline)
+    return false;
   };
 
   const handleSubmit = async () => {
