@@ -398,7 +398,7 @@ const Dashboard = () => {
                             <div className={`box-border flex flex-row justify-center items-center p-0.5 px-2.5 gap-2.5 w-[92px] h-6 rounded-full flex-none ${
                               appointment.status === 'upcoming' ? 'bg-[#A3E635]' : 'bg-[#E4E4E7]'
                             }`}>
-                              <span className="w-full font-medium text-base leading-5 text-[#09090B] text-center">
+                              <span className="flex items-center justify-center w-full h-full font-medium text-base leading-5 text-[#09090B]">
                                 {appointment.status === 'upcoming' ? 'Geplanned' : 'Bezichtigd'}
                               </span>
                             </div>
