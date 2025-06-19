@@ -23,13 +23,27 @@ interface AddressResult {
   };
 }
 
+interface FormDataType {
+  firstName: string;
+  lastName: string;
+  companyName: string;
+  email: string;
+  phone: string;
+  phoneCode: string;
+  inspectionAddress: string;
+  streetAddress: string;
+  cityAddress: string;
+  postalCodeAddress: string;
+  receiveEmails: boolean;
+}
+
 const Verify = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const [isSearching, setIsSearching] = useState(false);
   const [searchResults, setSearchResults] = useState<AddressResult[]>([]);
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<FormDataType>({
     firstName: "",
     lastName: "",
     companyName: "",
@@ -138,6 +152,29 @@ const Verify = () => {
     return false;
   };
 
+  const sendVerificationEmail = async (formData: FormDataType) => {
+    try {
+      await fetch("http://localhost:3000/api/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          subject: `Nieuwe gebruiker verificatie: ${formData.firstName} ${formData.lastName}, ${formData.companyName}, ${formData.cityAddress}`,
+          html: `
+            <h2>Nieuwe Gebruiker Informatie</h2>
+            <p><b>Naam:</b> ${formData.firstName} ${formData.lastName}</p>
+            <p><b>Bedrijfsnaam:</b> ${formData.companyName}</p>
+            <p><b>Email:</b> ${formData.email}</p>
+            <p><b>Telefoon:</b> ${formData.phoneCode} ${formData.phone}</p>
+            <p><b>Adres:</b> ${formData.streetAddress}, ${formData.postalCodeAddress}, ${formData.cityAddress}</p>
+            <p><b>Land:</b> Nederland</p>
+          `
+        }),
+      });
+    } catch (error) {
+      console.error("Error sending verification email:", error);
+    }
+  };
+
   const handleSubmit = async () => {
     if (!isPhoneValid(formData.phone)) {
       setPhoneError("Voer een geldig Nederlands telefoonnummer in.");
@@ -159,6 +196,11 @@ const Verify = () => {
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
       });
+
+      // Send email if checkbox is selected
+      if (formData.receiveEmails) {
+        await sendVerificationEmail(formData);
+      }
 
       toast({
         title: "Profiel opgeslagen",

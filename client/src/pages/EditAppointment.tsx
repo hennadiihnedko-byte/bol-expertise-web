@@ -9,6 +9,7 @@ import { auth, db } from "@/lib/firebase";
 import { doc, getDoc, updateDoc, deleteDoc } from "firebase/firestore";
 import { useToast } from "@/components/ui/use-toast";
 import { X, Trash2 } from "lucide-react";
+import { useUser } from "@/contexts/UserContext";
 
 const timeSlots = [
   "Hele dag (9:00 - 17:00)",
@@ -29,6 +30,7 @@ const EditAppointment = () => {
   const [appointmentData, setAppointmentData] = useState<any>(null);
   // Track the currently displayed month in the calendar
   const [dateState, setDateState] = useState(new Date());
+  const { userData } = useUser();
 
   useEffect(() => {
     // Get appointment data from navigation state
@@ -65,6 +67,18 @@ const EditAppointment = () => {
     }
   };
 
+  const sendAppointmentEmail = async (subject: string, html: string) => {
+    try {
+      await fetch("http://localhost:3000/api/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ subject, html }),
+      });
+    } catch (error) {
+      console.error("Error sending email:", error);
+    }
+  };
+
   const handleSubmit = async () => {
     if (!date || !selectedTime || !appointmentData) {
       toast({
@@ -93,6 +107,29 @@ const EditAppointment = () => {
 
       await updateDoc(doc(db, 'appointments', appointmentData.id), updatedAppointmentData);
 
+      const dayShort = format(date!, 'EEE', { locale: nl }).toLowerCase();
+      const dayNum = format(date!, 'd MMM', { locale: nl });
+      const origDate = new Date(appointmentData.date);
+      const origDayShort = format(origDate, 'EEE', { locale: nl }).toLowerCase();
+      const origDayNum = format(origDate, 'd MMM', { locale: nl });
+      const subject = `Afspraak gewijzigd: ${updatedAppointmentData.quantity} x ${updatedAppointmentData.service}, ${userData?.firstName || ''} ${userData?.lastName || ''}, ${userData?.companyName || ''}, ${userData?.cityAddress || ''}, ${dayShort} ${dayNum}, ${updatedAppointmentData.time}`;
+      await sendAppointmentEmail(
+        subject,
+        `<p><b>Datum:</b> ${dayShort} ${dayNum}</p>
+        <p><b>Tijd:</b> ${updatedAppointmentData.time}</p>
+        <p><b>Product:</b> ${updatedAppointmentData.service}</p>
+        <p><b>Aantal:</b> ${updatedAppointmentData.quantity}</p>
+        <h2>Gebruikersinformatie</h2>
+        <p><b>Naam:</b> ${userData?.firstName || ''} ${userData?.lastName || ''}</p>
+        <p><b>Bedrijfsnaam:</b> ${userData?.companyName || ''}</p>
+        <p><b>Telefoon:</b> ${userData?.phoneCode || ''} ${userData?.phone || ''}</p>
+        <p><b>Adres:</b> ${userData?.streetAddress || ''}, ${userData?.postalCodeAddress || ''}, ${userData?.cityAddress || ''}</p>
+        <p><b>Land:</b> Nederland</p>
+        <h2>Originele Afspraak</h2>
+        <p><b>Datum:</b> ${origDayShort} ${origDayNum}</p>
+        <p><b>Tijd:</b> ${appointmentData.time}</p>`
+      );
+
       toast({
         title: "Afspraak bijgewerkt",
         description: "Je afspraak is succesvol bijgewerkt.",
@@ -117,6 +154,31 @@ const EditAppointment = () => {
     setIsLoading(true);
     try {
       await deleteDoc(doc(db, 'appointments', appointmentData.id));
+
+      // Send email notification for delete
+      const user = auth.currentUser;
+      const dayShort = format(new Date(appointmentData.date), 'EEE', { locale: nl }).toLowerCase();
+      const dayNum = format(new Date(appointmentData.date), 'd MMM', { locale: nl });
+      const origDate = new Date(appointmentData.date);
+      const origDayShort = format(origDate, 'EEE', { locale: nl }).toLowerCase();
+      const origDayNum = format(origDate, 'd MMM', { locale: nl });
+      const subject = `Afspraak geannuleerd: ${appointmentData.quantity} x ${appointmentData.service}, ${userData?.firstName || ''} ${userData?.lastName || ''}, ${userData?.companyName || ''}, ${userData?.cityAddress || ''}, ${dayShort} ${dayNum}, ${appointmentData.time}`;
+      await sendAppointmentEmail(
+        subject,
+        `<p><b>Datum:</b> ${dayShort} ${dayNum}</p>
+        <p><b>Tijd:</b> ${appointmentData.time}</p>
+        <p><b>Product:</b> ${appointmentData.service}</p>
+        <p><b>Aantal:</b> ${appointmentData.quantity}</p>
+        <h2>Gebruikersinformatie</h2>
+        <p><b>Naam:</b> ${userData?.firstName || ''} ${userData?.lastName || ''}</p>
+        <p><b>Bedrijfsnaam:</b> ${userData?.companyName || ''}</p>
+        <p><b>Telefoon:</b> ${userData?.phoneCode || ''} ${userData?.phone || ''}</p>
+        <p><b>Adres:</b> ${userData?.streetAddress || ''}, ${userData?.postalCodeAddress || ''}, ${userData?.cityAddress || ''}</p>
+        <p><b>Land:</b> Nederland</p>
+        <h2>Originele Afspraak</h2>
+        <p><b>Datum:</b> ${origDayShort} ${origDayNum}</p>
+        <p><b>Tijd:</b> ${appointmentData.time}</p>`
+      );
 
       toast({
         title: "Afspraak verwijderd",

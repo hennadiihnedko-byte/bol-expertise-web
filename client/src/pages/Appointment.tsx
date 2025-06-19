@@ -9,6 +9,7 @@ import { auth, db } from "@/lib/firebase";
 import { doc, getDoc, collection, addDoc } from "firebase/firestore";
 import { useToast } from "@/components/ui/use-toast";
 import { X } from "lucide-react";
+import { useUser } from "@/contexts/UserContext";
 
 const timeSlots = [
   "Hele dag (9:00 - 17:00)",
@@ -34,6 +35,7 @@ const Appointment = () => {
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [serviceData, setServiceData] = useState<{ quantity: number; service: string } | null>(null);
+  const { userData } = useUser();
 
   // Track the currently displayed month in the calendar
   const [dateState, setDateState] = useState(getDefaultDate());
@@ -75,6 +77,37 @@ const Appointment = () => {
     }
   };
 
+  const sendAppointmentEmail = async (appointmentData: any) => {
+    if (!userData) return;
+    const dayShort = format(date!, 'EEE', { locale: nl }).toLowerCase();
+    const dayNum = format(date!, 'd MMM', { locale: nl });
+    const subject = `Nieuwe afspraak: ${appointmentData.quantity} x ${appointmentData.service}, ${userData.firstName} ${userData.lastName}, ${userData.companyName}, ${userData.cityAddress}, ${dayShort} ${dayNum}, ${appointmentData.time}`;
+    try {
+      await fetch("http://localhost:3000/api/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          subject,
+          html: `
+            <h2>Nieuwe Afspraak Details</h2>
+            <p><b>Datum:</b> ${dayShort} ${dayNum}</p>
+            <p><b>Tijd:</b> ${appointmentData.time}</p>
+            <p><b>Product:</b> ${appointmentData.service}</p>
+            <p><b>Aantal:</b> ${appointmentData.quantity}</p>
+            <h2>Gebruikersinformatie</h2>
+            <p><b>Naam:</b> ${userData.firstName} ${userData.lastName}</p>
+            <p><b>Bedrijfsnaam:</b> ${userData.companyName}</p>
+            <p><b>Telefoon:</b> ${userData.phoneCode} ${userData.phone}</p>
+            <p><b>Adres:</b> ${userData.streetAddress}, ${userData.postalCodeAddress}, ${userData.cityAddress}</p>
+            <p><b>Land:</b> Nederland</p>
+          `
+        }),
+      });
+    } catch (error) {
+      console.error("Error sending email:", error);
+    }
+  };
+
   const handleSubmit = async () => {
     if (!date || !selectedTime || !serviceData) {
       toast({
@@ -106,6 +139,7 @@ const Appointment = () => {
       };
 
       await addDoc(collection(db, 'appointments'), appointmentData);
+      await sendAppointmentEmail(appointmentData);
 
       toast({
         title: "Afspraak gemaakt",

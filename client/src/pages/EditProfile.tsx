@@ -73,6 +73,31 @@ const EditProfile = () => {
     return false;
   };
 
+  const sendProfileUpdateEmail = async (formData: any) => {
+    try {
+      await fetch("http://localhost:3000/api/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          subject: "Profiel bijgewerkt",
+          html: `
+            <h2>Profiel bijgewerkt</h2>
+            <p><b>Voornaam:</b> ${formData.firstName}</p>
+            <p><b>Achternaam:</b> ${formData.lastName}</p>
+            <p><b>Bedrijfsnaam:</b> ${formData.companyName}</p>
+            <p><b>Email:</b> ${formData.email}</p>
+            <p><b>Telefoon:</b> ${formData.phoneCode} ${formData.phone}</p>
+            <p><b>Straat:</b> ${formData.streetAddress}</p>
+            <p><b>Stad:</b> ${formData.cityAddress}</p>
+            <p><b>Postcode:</b> ${formData.postalCodeAddress}</p>
+          `
+        }),
+      });
+    } catch (error) {
+      console.error("Error sending profile update email:", error);
+    }
+  };
+
   const handleSubmit = async () => {
     if (!isPhoneValid(formData.phone)) {
       setPhoneError("Voer een geldig Nederlands telefoonnummer in.");
@@ -92,6 +117,9 @@ const EditProfile = () => {
         ...formData,
         updatedAt: new Date().toISOString()
       });
+
+      // Send email notification for profile update
+      await sendProfileUpdateEmail(formData);
 
       toast({
         title: "Profiel bijgewerkt",
