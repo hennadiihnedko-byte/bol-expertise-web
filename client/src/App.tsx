@@ -29,8 +29,8 @@ const App = () => (
     <TooltipProvider>
       <Router>
         <UserProvider>
-          <Toaster />
-          <Sonner />
+          {/* <Toaster /> */}
+          {/* <Sonner /> */}
           <Routes>
             <Route path="/" element={<Navigate to="/login" replace />} />
             <Route path="/login" element={<Login />} />
