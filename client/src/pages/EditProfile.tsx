@@ -19,12 +19,14 @@ const EditProfile = () => {
     firstName: '',
     lastName: '',
     companyName: '',
+    email: auth.currentUser?.email || '',
     phoneCode: '+31',
     phone: '',
     streetAddress: '',
     cityAddress: '',
     postalCodeAddress: ''
   });
+  const [phoneError, setPhoneError] = useState<string>("");
 
   useEffect(() => {
     if (userData) {
@@ -32,6 +34,7 @@ const EditProfile = () => {
         firstName: userData.firstName || '',
         lastName: userData.lastName || '',
         companyName: userData.companyName || '',
+        email: userData.email || auth.currentUser?.email || '',
         phoneCode: userData.phoneCode || '+31',
         phone: userData.phone || '',
         streetAddress: userData.streetAddress || '',
@@ -59,7 +62,19 @@ const EditProfile = () => {
     }));
   };
 
+  const isPhoneValid = (phone: string) => {
+    // Dutch phone numbers: 10 digits, can start with 6 (mobile) or 1 (landline)
+    const cleaned = phone.replace(/\D/g, "");
+    return cleaned.length === 10 && (/^(6|1)/.test(cleaned));
+  };
+
   const handleSubmit = async () => {
+    if (!isPhoneValid(formData.phone)) {
+      setPhoneError("Voer een geldig Nederlands telefoonnummer in.");
+      return;
+    } else {
+      setPhoneError("");
+    }
     try {
       const user = auth.currentUser;
       if (!user) {
@@ -193,6 +208,19 @@ const EditProfile = () => {
 
                 <div className="flex flex-col items-start p-0 gap-2 w-full">
                   <Label className="w-full h-5 font-medium font-medium text-sm leading-5 text-[#09090B]">
+                    E-mailadres
+                  </Label>
+                  <Input 
+                    name="email"
+                    value={formData.email}
+                    readOnly
+                    className="w-full h-10 px-3 py-2 bg-[#F4F4F5] border border-[#E4E4E7] rounded-[6px] font-medium text-sm leading-5 text-[#09090B] cursor-not-allowed"
+                    placeholder="E-mailadres"
+                  />
+                </div>
+
+                <div className="flex flex-col items-start p-0 gap-2 w-full">
+                  <Label className="w-full h-5 font-medium font-medium text-sm leading-5 text-[#09090B]">
                     Telefoonnummer
                   </Label>
                   <PhoneInput
@@ -202,6 +230,9 @@ const EditProfile = () => {
                     inputClass="!w-full !h-10 px-3 py-2 bg-white border border-[#E4E4E7] rounded-[6px] font-medium text-sm leading-5 text-[#09090B]"
                     containerClass="w-full"
                   />
+                  {phoneError && (
+                    <span className="text-red-500 text-xs mt-1">{phoneError}</span>
+                  )}
                 </div>
 
                 <div className="flex flex-col items-start p-0 gap-2 w-full">

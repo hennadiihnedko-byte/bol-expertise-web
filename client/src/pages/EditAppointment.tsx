@@ -27,6 +27,8 @@ const EditAppointment = () => {
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [appointmentData, setAppointmentData] = useState<any>(null);
+  // Track the currently displayed month in the calendar
+  const [dateState, setDateState] = useState(new Date());
 
   useEffect(() => {
     // Get appointment data from navigation state
@@ -152,6 +154,17 @@ const EditAppointment = () => {
     return !isDateDisabled(date) && !isDateInPastOrNearFuture(date);
   };
 
+  // Helper to check if a date is in the current displayed month
+  const isDateInCurrentMonth = (date: Date) => {
+    if (!date) return false;
+    const calendarMonth = (dateToCheck: Date) => dateToCheck.getMonth();
+    const calendarYear = (dateToCheck: Date) => dateToCheck.getFullYear();
+    return (
+      calendarMonth(date) === calendarMonth(dateState) &&
+      calendarYear(date) === calendarYear(dateState)
+    );
+  };
+
   return (
     <div className="relative min-h-screen w-screen bg-[#F9FAFB]">
       <div className="flex flex-col items-center justify-center min-h-screen py-4 sm:py-8">
@@ -206,8 +219,14 @@ const EditAppointment = () => {
                       onSelect={setDate}
                       locale={nl}
                       className="w-full"
-                      disabled={isDateDisabled}
-                      modifiers={{ past: (date) => isDateInPastOrNearFuture(date) }}
+                      disabled={(d) =>
+                        isDateDisabled(d) ||
+                        isDateInPastOrNearFuture(d) ||
+                        !isDateInCurrentMonth(d)
+                      }
+                      month={dateState}
+                      onMonthChange={setDateState}
+                      modifiers={{ past: (d) => isDateInPastOrNearFuture(d) }}
                       modifiersStyles={{ past: { color: '#71717A' } }}
                     />
                   </div>

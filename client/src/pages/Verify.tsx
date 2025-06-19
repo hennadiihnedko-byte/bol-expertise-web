@@ -33,15 +33,16 @@ const Verify = () => {
     firstName: "",
     lastName: "",
     companyName: "",
-    email: "",
+    email: auth.currentUser?.email || "",
     phone: "",
     phoneCode: "+31",
     inspectionAddress: "",
     streetAddress: "",
     cityAddress: "",
     postalCodeAddress: "",
-    receiveEmails: false,
+    receiveEmails: true,
   });
+  const [phoneError, setPhoneError] = useState<string>("");
 
   // Debounced search function
   const debouncedSearch = useCallback(
@@ -126,7 +127,19 @@ const Verify = () => {
     }));
   };
 
+  const isPhoneValid = (phone: string) => {
+    // Dutch phone numbers: 10 digits, can start with 6 (mobile) or 1 (landline)
+    const cleaned = phone.replace(/\D/g, "");
+    return cleaned.length === 10 && (/^(6|1)/.test(cleaned));
+  };
+
   const handleSubmit = async () => {
+    if (!isPhoneValid(formData.phone)) {
+      setPhoneError("Voer een geldig Nederlands telefoonnummer in.");
+      return;
+    } else {
+      setPhoneError("");
+    }
     const user = auth.currentUser;
     if (!user) {
       navigate('/login');
@@ -256,11 +269,11 @@ const Verify = () => {
                     E-mailadres
                   </Label>
                   <Input 
-                    className="w-full sm:w-[384px] h-10 px-3 py-2 bg-white border border-[#E4E4E7] rounded-[6px] font-medium text-sm leading-5 text-[#09090B]"
+                    className="w-full sm:w-[384px] h-10 px-3 py-2 bg-[#F4F4F5] border border-[#E4E4E7] rounded-[6px] font-medium text-sm leading-5 text-[#09090B] cursor-not-allowed"
                     type="email"
                     placeholder="E-mailadres"
                     value={formData.email}
-                    onChange={(e) => handleInputChange('email', e.target.value)}
+                    readOnly
                   />
                 </div>
 
@@ -280,6 +293,9 @@ const Verify = () => {
                     containerStyle={{ width: '100%' }}
                     buttonStyle={{ height: '40px' }}
                   />
+                  {phoneError && (
+                    <span className="text-red-500 text-xs mt-1">{phoneError}</span>
+                  )}
                 </div>
 
                 <div className="flex flex-col items-start p-0 gap-2 w-full sm:w-[384px]">

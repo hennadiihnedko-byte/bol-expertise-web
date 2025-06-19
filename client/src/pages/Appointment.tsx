@@ -36,6 +36,9 @@ const Appointment = () => {
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   const [serviceData, setServiceData] = useState<{ quantity: number; service: string } | null>(null);
 
+  // Track the currently displayed month in the calendar
+  const [dateState, setDateState] = useState(getDefaultDate());
+
   useEffect(() => {
     // Get service data from navigation state
     if (location.state) {
@@ -141,6 +144,19 @@ const Appointment = () => {
     return !isDateDisabled(date) && !isDateInPastOrNearFuture(date);
   };
 
+  // Helper to check if a date is in the current displayed month
+  const isDateInCurrentMonth = (date: Date) => {
+    if (!date) return false;
+    const calendarMonth = (dateToCheck: Date) => dateToCheck.getMonth();
+    const calendarYear = (dateToCheck: Date) => dateToCheck.getFullYear();
+    // Use the currently selected date as the displayed month
+    if (!date) return false;
+    return (
+      calendarMonth(date) === calendarMonth(dateState) &&
+      calendarYear(date) === calendarYear(dateState)
+    );
+  };
+
   return (
     <div className="relative min-h-screen w-screen bg-[#F9FAFB]">
       <div className="flex flex-col items-center justify-center min-h-screen py-4 sm:py-8">
@@ -177,8 +193,14 @@ const Appointment = () => {
                       onSelect={setDate}
                       locale={nl}
                       className="w-full"
-                      disabled={isDateDisabled}
-                      modifiers={{ past: (date) => isDateInPastOrNearFuture(date) }}
+                      disabled={(d) =>
+                        isDateDisabled(d) ||
+                        isDateInPastOrNearFuture(d) ||
+                        !isDateInCurrentMonth(d)
+                      }
+                      month={dateState}
+                      onMonthChange={setDateState}
+                      modifiers={{ past: (d) => isDateInPastOrNearFuture(d) }}
                       modifiersStyles={{ past: { color: '#71717A' } }}
                     />
                   </div>
