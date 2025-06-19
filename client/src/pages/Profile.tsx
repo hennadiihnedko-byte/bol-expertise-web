@@ -145,7 +145,11 @@ const Profile = () => {
                     {userData?.companyName || 'Loading...'}
                   </p>
                   <p className="w-full font-medium text-sm leading-5 text-[#71717A] text-center">
-                    {userData?.inspectionAddress || 'Loading...'}
+                    {userData ?
+                      [userData.streetAddress, userData.postalCodeAddress, userData.cityAddress]
+                        .filter(Boolean)
+                        .join(', ') || 'Loading...'
+                      : 'Loading...'}
                   </p>
                   <p className="w-full font-medium text-sm leading-5 text-[#71717A] text-center">
                     {userData?.email || 'Loading...'}
