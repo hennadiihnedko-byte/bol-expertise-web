@@ -151,7 +151,19 @@ const Profile = () => {
                     {userData?.email || 'Loading...'}
                   </p>
                   <p className="w-full font-medium text-sm leading-5 text-[#71717A] text-center">
-                    {userData ? `${userData.phoneCode} ${userData.phone}` : 'Loading...'}
+                    {userData ?
+                      (() => {
+                        const phone = userData.phone || '';
+                        const code = userData.phoneCode || '';
+                        if (phone.startsWith('+31') || phone.startsWith('31')) {
+                          return `+31 ${phone.replace(/^\+?31/, '')}`;
+                        } else if (phone.startsWith('0')) {
+                          return phone;
+                        } else {
+                          return `${code} ${phone}`;
+                        }
+                      })()
+                      : 'Loading...'}
                   </p>
                 </div>
               </div>

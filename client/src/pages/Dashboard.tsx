@@ -106,20 +106,6 @@ const formatDate = (dateString: string) => {
   return `${day} ${months[month - 1]} ${year}`;
 };
 
-// Add a helper to format the phone number for display
-const formatPhoneNumber = (phone: string, phoneCode: string) => {
-  // Remove all non-digit characters
-  const cleaned = phone.replace(/\D/g, "");
-  // Remove leading country code if present
-  let number = cleaned;
-  if (number.startsWith(phoneCode.replace('+', ''))) {
-    number = number.slice(phoneCode.length - 1);
-  } else if (number.startsWith('0')) {
-    number = number.slice(1);
-  }
-  return `${phoneCode} ${number}`;
-};
-
 const Dashboard = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
