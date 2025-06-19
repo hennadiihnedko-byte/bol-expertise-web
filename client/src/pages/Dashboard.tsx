@@ -224,6 +224,11 @@ const Dashboard = () => {
     fetchAppointments();
   }, [navigate, toast]);
 
+  // Scroll to top on mount or when appointments are loaded
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [loading]);
+
   const handleLogout = async () => {
     try {
       // Clear any local storage or session data
