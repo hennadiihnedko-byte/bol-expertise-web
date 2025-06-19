@@ -155,7 +155,7 @@ const EditAppointment = () => {
   return (
     <div className="relative min-h-screen w-screen bg-[#F9FAFB]">
       <div className="flex flex-col items-center justify-center min-h-screen py-4 sm:py-8">
-        <div className="w-[140px] sm:w-[180px] h-[54px] sm:h-[70px] mb-4 sm:mb-8">
+        <div className="w-[140px] sm:w-[180px] h-[54px] sm:h-[70px] mb-4 sm:mb-8 hidden sm:block">
           <Logo />
         </div>
         

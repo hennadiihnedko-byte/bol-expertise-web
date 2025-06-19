@@ -17,11 +17,20 @@ const timeSlots = [
   "15:00 - 17:00"
 ];
 
+const getDefaultDate = () => {
+  let defaultDate = addDays(new Date(), 2);
+  // 0 = Sunday, 6 = Saturday
+  while (defaultDate.getDay() === 0 || defaultDate.getDay() === 6) {
+    defaultDate = addDays(defaultDate, 1);
+  }
+  return defaultDate;
+};
+
 const Appointment = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { toast } = useToast();
-  const [date, setDate] = useState<Date | undefined>(addDays(new Date(), 2));
+  const [date, setDate] = useState<Date | undefined>(getDefaultDate());
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
@@ -36,6 +45,13 @@ const Appointment = () => {
       navigate('/service-select');
     }
   }, [location.state, navigate]);
+
+  // When date changes, set default timeslot to 'Hele dag (9:00 - 17:00)'
+  useEffect(() => {
+    if (date) {
+      setSelectedTime("Hele dag (9:00 - 17:00)");
+    }
+  }, [date]);
 
   const checkUserProfile = async () => {
     const user = auth.currentUser;
@@ -128,7 +144,7 @@ const Appointment = () => {
   return (
     <div className="relative min-h-screen w-screen bg-[#F9FAFB]">
       <div className="flex flex-col items-center justify-center min-h-screen py-4 sm:py-8">
-        <div className="w-[140px] sm:w-[180px] h-[54px] sm:h-[70px] mb-4 sm:mb-8">
+        <div className="w-[140px] sm:w-[180px] h-[54px] sm:h-[70px] mb-4 sm:mb-8 hidden sm:block">
           <Logo />
         </div>
         
