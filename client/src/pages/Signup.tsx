@@ -13,25 +13,6 @@ const Signup = () => {
           onToggleMode={() => navigate('/login')}
           onLogin={() => navigate('/dashboard')}
         />
-        <div className="text-center text-xs text-muted-foreground mt-8">
-          <div className="mb-2">© 2025 Bol Expertise. Alle rechten voorbehouden.</div>
-          <div className="flex justify-center gap-4">
-            <Button 
-              variant="link"
-              onClick={() => navigate('/terms')}
-              className="text-primary hover:underline p-0 h-auto"
-            >
-              Terms of Service
-            </Button>
-            <Button 
-              variant="link"
-              onClick={() => navigate('/privacy')}
-              className="text-primary hover:underline p-0 h-auto"
-            >
-              Privacy Policy
-            </Button>
-          </div>
-        </div>
       </div>
     </div>
   );
