@@ -101,11 +101,6 @@ export const AuthCard = ({ mode, onToggleMode, onForgotPassword, onLogin }: Auth
           onLogin();
         }
         
-        toast({
-          title: "Succesvol ingelogd",
-          description: "Je bent succesvol ingelogd met Google.",
-        });
-        
         // Navigate to dashboard if user data exists
         navigate('/dashboard');
       } else {
@@ -155,11 +150,6 @@ export const AuthCard = ({ mode, onToggleMode, onForgotPassword, onLogin }: Auth
         if (onLogin) {
           onLogin();
         }
-        
-        toast({
-          title: "Succesvol ingelogd",
-          description: "Je bent succesvol ingelogd met Facebook.",
-        });
         
         // Navigate to dashboard if user data exists
         navigate('/dashboard');
