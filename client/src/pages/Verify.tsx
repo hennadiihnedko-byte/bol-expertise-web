@@ -182,7 +182,7 @@ const Verify = () => {
   return (
     <div className="relative min-h-screen w-screen bg-[#F9FAFB]">
       <div className="flex flex-col items-center justify-start sm:justify-center min-h-screen py-4 sm:py-8 px-4 sm:px-0">
-        <div className="w-[140px] sm:w-[180px] h-[54px] sm:h-[70px] mb-6 sm:mb-8">
+        <div className="w-[140px] sm:w-[180px] h-[54px] sm:h-[70px] mb-6 sm:mb-8 hidden sm:block">
           <img 
             src="/Bol Expertise Logo 1.svg" 
             alt="Bol Expertise Logo" 
