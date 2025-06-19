@@ -399,7 +399,7 @@ const Dashboard = () => {
                               appointment.status === 'upcoming' ? 'bg-[#A3E635]' : 'bg-[#E4E4E7]'
                             }`}>
                               <span className="w-full font-medium text-base leading-5 text-[#09090B] text-center">
-                                {appointment.status === 'upcoming' ? 'Upcoming' : 'Completed'}
+                                {appointment.status === 'upcoming' ? 'Geplanned' : 'Bezichtigd'}
                               </span>
                             </div>
                           </div>
